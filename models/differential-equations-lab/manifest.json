@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "differential-equations-lab",
+  "title": "Differential Equations in Action",
+  "shortTitle": "Differential Equations",
+  "description": "Discover how rates of change generate dynamic behavior. Run five elementary systems in real time, inspect equations and intervene while the simulation runs.",
+  "category": "Foundations of System Dynamics",
+  "status": "draft",
+  "version": "0.1.0",
+  "order": 2,
+  "page": "./models/differential-equations-lab/",
+  "sourceFile": "source.md",
+  "simulation": {
+    "initialTime": 0,
+    "finalTime": 20,
+    "timeStep": 0.05,
+    "integration": "Euler"
+  },
+  "tags": [
+    "Differential Equations",
+    "Stock and Flow",
+    "Feedback",
+    "Live Simulation"
+  ],
+  "validation": {
+    "status": "draft-engine-checks",
+    "vensimComparison": false,
+    "notes": "Original educational equations; browser review pending. Not a Vensim transcription."
+  }
+}
