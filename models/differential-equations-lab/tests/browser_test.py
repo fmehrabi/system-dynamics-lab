@@ -7,7 +7,7 @@ for name,path in [('engine.js',root/'engine.js'),('app.js',root/'app.js')]:
 html=html.replace('<link rel="stylesheet" href="../../shared/style.css">','<style>'+(root.parents[1]/'shared/style.css').read_text()+'</style>')
 html=html.replace('<link rel="stylesheet" href="./lab.css">','<style>'+(root/'lab.css').read_text()+'</style>')
 with sync_playwright() as p:
-    browser=p.chromium.launch(headless=True)
+    browser=p.chromium.launch(headless=True, args=['--no-sandbox','--disable-dev-shm-usage'])
     for width in [1440,390]:
         page=browser.new_page(viewport={'width':width,'height':900})
         errors=[]
@@ -24,6 +24,13 @@ with sync_playwright() as p:
         page.wait_for_timeout(400)
         page.locator('#pause').click()
         assert float(page.locator('#time').inner_text().split('/')[0])>.05
+        end=page.locator('#time').inner_text()
+        page.locator('#inspectTime').fill('0')
+        assert page.locator('#xValue').inner_text()=='20.00'
+        assert page.locator('#p-target').is_disabled()
+        page.locator('#returnLive').click()
+        assert page.locator('#time').inner_text()==end
+        assert not page.locator('#p-target').is_disabled()
         page.locator('#pin').click()
         page.locator('#reset').click()
         assert page.locator('#pinStatus').inner_text().startswith('Pinned')
@@ -31,8 +38,12 @@ with sync_playwright() as p:
             page.locator('#mode').select_option(mode)
             page.locator('#step').click()
             assert page.locator('#time').inner_text().startswith('0.05')
+        old=page.locator('html').get_attribute('data-theme')
         page.locator('#themeToggle').click()
-        assert page.locator('html').get_attribute('data-theme') in ['dark','light']
+        assert page.locator('html').get_attribute('data-theme')!=old
+        page.locator('#restoreDefaults').click()
+        assert page.locator('#time').inner_text().startswith('0.00')
+        assert page.locator('#xValue').inner_text()=='20.00'
         assert not page.evaluate('document.documentElement.scrollWidth > window.innerWidth')
         assert not errors,errors
         page.close()

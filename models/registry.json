@@ -27,7 +27,7 @@
       "description": "Discover how rates of change generate dynamic behavior. Run five elementary systems in real time, inspect equations and intervene while the simulation runs.",
       "category": "Foundations of System Dynamics",
       "status": "draft",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "path": "./models/differential-equations-lab/",
       "manifest": "./models/differential-equations-lab/manifest.json",
       "thumbnail": "./models/differential-equations-lab/preview.svg",

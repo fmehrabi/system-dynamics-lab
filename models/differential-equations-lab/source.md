@@ -15,3 +15,6 @@ This module is a native browser teaching model, not a transcription of a Vensim 
 - The simulation history is preserved under interventions. A new parameter value changes the instantaneous flow, not the stock. At the intervention timestamp the displayed rate is the right-hand rate. Area bars use the actual applied flow from the preceding interval.
 - The moving tangent represents the derivative of the continuous equation at the current state, not a fitted slope.
 - No native Vensim file exists for these original equations. Not validated against Vensim. Draft until browser tests and instructional review are complete.
+
+- The time microscope inspects recorded states without altering the simulation. At an intervention time the saved row uses the post-intervention parameters; the vertical rate jump shows the pre- and post-intervention derivative. Pinned trajectories retain their intervention history.
+- The mechanism panel decomposes the logistic equation into rX (growth) minus rX²/K (capacity pressure); these are algebraic contributions to a net flow, not independently measured physical flows.
