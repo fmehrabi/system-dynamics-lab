@@ -21,10 +21,12 @@ with sync_playwright() as p:
     page.set_content(html, wait_until='load')
     page.wait_for_selector('.model-card')
     assert page.title() == 'System Dynamics Lab | Model Library'
-    assert page.locator('.model-card').count() == 1
-    assert '01' in page.locator('#modelCount').inner_text()
+    assert page.locator('.model-card').count() == len(registry['models'])
+    assert str(len(registry['models'])).zfill(2) in page.locator('#modelCount').inner_text()
     assert page.locator('.model-card').first.get_attribute('href') == './models/demand-supply-delay/'
     page.locator('#modelSearch').fill('demand')
+    assert page.locator('.model-card').count() == 1
+    page.locator('#modelSearch').fill('differential equations')
     assert page.locator('.model-card').count() == 1
     page.locator('#modelSearch').fill('does-not-exist')
     assert page.locator('.model-card').count() == 0
