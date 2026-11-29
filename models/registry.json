@@ -1,3 +1,10 @@
+# Replacement content: `models/registry.json`
+
+**Destination in the repository:** `models/registry.json`
+
+Copy the complete contents of the code block below into the existing file at that path. Keep the original filename and extension in GitHub; this `.md` file is only a convenient carrier.
+
+```json
 {
   "schemaVersion": 1,
   "models": [
@@ -27,7 +34,7 @@
       "description": "Discover how rates of change generate dynamic behavior. Run five elementary systems in real time, inspect equations and intervene while the simulation runs.",
       "category": "Foundations of System Dynamics",
       "status": "draft",
-      "version": "0.3.0",
+      "version": "0.5.0",
       "path": "./models/differential-equations-lab/",
       "manifest": "./models/differential-equations-lab/manifest.json",
       "thumbnail": "./models/differential-equations-lab/preview.svg",
@@ -41,3 +48,4 @@
     }
   ]
 }
+```
