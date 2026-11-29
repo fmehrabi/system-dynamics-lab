@@ -27,3 +27,7 @@ Save current run captures immutable copies of recorded states and interventions 
 ## CLD-only presentation
 
 The six behavior pages use a two-by-two learning layout: CLD and differential equations on the upper row, stock-over-time and rate-of-change charts below. The synchronized state summary sits under the CLD. Stock-and-flow diagrams are intentionally not rendered in this view. Causal links are drawn as curved arrows with polarity signs; delay markers (Ⅱ) appear only on links represented by first-order lag states; loop labels R and B identify reinforcing and balancing feedback. Parameters are shown only when useful for reading the loop; the equation guide defines all model parameters.
+
+## Classic circular CLDs (0.10.0)
+
+The layout follows the handout's circular visual grammar, with labels instead of boxes. In logistic, oscillatory growth and collapse, relative net growth rate g = rA (A = 1−X/K in instantaneous cases) distinguishes reinforcing and limiting paths. The direct X-to-net-growth link at fixed g has polarity ±; R* reinforces when g is positive. Oscillation has two modeled first-order lags; in growth with oscillation both X and K feed the same adequacy lag. Collapse includes the local balancing loop K → capacity erosion → K implied by the implemented erosion law. These are structural summaries, not exact copies of the handout or material-flow diagrams. Animated highlights indicate causal direction only and are disabled on pause or with reduced motion. The numerical engine and scenario behavior are unchanged.

@@ -6,7 +6,7 @@
   "description": "Explore six classic dynamic behavior patterns through clear causal loop diagrams, live charts and differential equations.",
   "category": "Foundations of System Dynamics",
   "status": "draft",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "order": 2,
   "page": "./models/differential-equations-lab/",
   "sourceFile": "source.md",
@@ -25,6 +25,6 @@
   "validation": {
     "status": "draft-six-behaviors",
     "vensimComparison": false,
-    "notes": "Six educational models; SFD panels and renderers removed to prioritize readable CLDs, equations and comparison charts. Structural CLDs are illustrative; instructional review remains pending."
+    "notes": "Classic curved CLD layouts with explicit causal directions, state-dependent growth polarity and directional animation. Educational equations unchanged."
   }
 }
