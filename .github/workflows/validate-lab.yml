@@ -6,6 +6,7 @@ on:
   pull_request:
     paths:
       - 'models/**'
+      - 'experiments/scenario-reduction/**'
       - 'assets/**'
       - 'index.html'
       - 'tests/**'
@@ -31,3 +32,6 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tests/library_test.py
       - run: python models/differential-equations-lab/tests/browser_test.py
+
+      - run: node experiments/scenario-reduction/test_engine.js
+      - run: python experiments/scenario-reduction/browser_test.py
