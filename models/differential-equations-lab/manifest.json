@@ -3,10 +3,10 @@
   "id": "differential-equations-lab",
   "title": "Differential Equations in Action",
   "shortTitle": "Differential Equations",
-  "description": "Discover how rates of change generate dynamic behavior. Run five elementary systems in real time, inspect equations and intervene while the simulation runs.",
+  "description": "Explore six classic dynamic behavior patterns through animated causal-loop and stock-flow diagrams, live charts and differential equations.",
   "category": "Foundations of System Dynamics",
   "status": "draft",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "order": 2,
   "page": "./models/differential-equations-lab/",
   "sourceFile": "source.md",
@@ -23,8 +23,8 @@
     "Live Simulation"
   ],
   "validation": {
-    "status": "draft-ui-checks",
+    "status": "draft-six-behaviors",
     "vensimComparison": false,
-    "notes": "Original educational equations. Exponential-growth CLD/SFD pilot; floating workspace browser checks pending. Instructional review remains pending. Not a Vensim transcription."
+    "notes": "Educational models inspired by qualitative behavior diagrams; not a Vensim transcription. Engine checks passed; browser and instructional review pending."
   }
 }

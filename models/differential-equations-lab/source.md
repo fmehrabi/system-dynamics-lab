@@ -1,20 +1,18 @@
-# Differential Equations in Action — original educational model specification
+# Six classic dynamic behaviors — educational model specification
 
-This module is a native browser teaching model, not a transcription of a Vensim MDL. This file is its authoritative source specification.
+The six qualitative patterns and variable names follow the teaching handout. These equations are original illustrative choices, not equations transcribed from the handout or calibrated models.
 
-- Stock X: units; initial X = 20 units by default.
-- Time: arbitrary time units, 0 to 20; explicit Euler step 0.05.
-- Net flow F = dX/dt, units/time. Displayed inflow = max(F,0), outflow = max(-F,0).
-- Linear: F = c (default c=5 units/time).
-- Exponential growth: F = r X.
-- Exponential decay: F = -r X.
-- Goal-seeking: F = r (G-X).
-- Logistic: F = r X (1-X/K).
-- r=0.25/time, G or K=100 units by default. Bounds are educational UI limits, not physical laws.
-- Euler update: X(next)=X+DT*F. Signed accumulated change is X-X(initial), equal to the sum of applied Euler flow increments.
-- The simulation history is preserved under interventions. A new parameter value changes the instantaneous flow, not the stock. At the intervention timestamp the displayed rate is the right-hand rate. Area bars use the actual applied flow from the preceding interval.
-- The moving tangent represents the derivative of the continuous equation at the current state, not a fitted slope.
-- No native Vensim file exists for these original equations. Not validated against Vensim. Draft until browser tests and instructional review are complete.
+Time: 0–20 arbitrary units, simultaneous explicit Euler, DT=0.05. X = System Level; F = signed net rate, units/time; r = fractional rate except oscillation (dimensionless correction strength α). Net accumulated change = X−X₀.
 
-- The time microscope inspects recorded states without altering the simulation. At an intervention time the saved row uses the post-intervention parameters; the vertical rate jump shows the pre- and post-intervention derivative.
-- The logistic equation can be decomposed into rX (growth) minus rX²/K (capacity pressure); these are algebraic contributions to a net flow, not independently measured physical flows.
+| Behavior | Equations | Feedback |
+|---|---|---|
+| Exponential growth | X′=rX | R |
+| Goal-seeking | X′=r(G−X) | B |
+| S-shaped growth | X′=rX(1−X/K) | R+B |
+| Oscillation | X′=F; P′=(X−P)/τ; F′=(2α(G−P)/τ−F)/τ | B with delays |
+| Growth with oscillation | X′=rXA; A′=(1−X/K−A)/τ | R + delayed B |
+| Overshoot and collapse | X′=rX(1−X/K); K′=−qXK/K₀ | R + two B loops |
+
+P: perceived level; F: corrective action rate state in oscillation; A: delayed resource adequacy; K: carrying capacity; G: goal; τ: lumped first-order delay; q: erosion coefficient; K₀: initial capacity. Oscillation uses two lumped lags rather than identifying every administrative/measurement/execution delay separately; growth with oscillation uses one aggregate adequacy lag. Delay marks represent modeled lags, not exact transport delays. Initial P=X₀, F=0, A=1−X₀/K, K=K₀. Other settings can produce different trajectories. Capacity does not regenerate in the collapse model. Interventions preserve states; changing initial level or initial capacity starts a new run. Historical inspection is read-only.
+
+CLD arrows express structural polarity, not material flow; moving dashed traces indicate information influences, solid-flow traces show signed stock changes. Animation is illustrative, not a measure of signal propagation. No Vensim file exists for these educational equations. Instructional review remains pending.
