@@ -1,10 +1,3 @@
-# Replacement content: `models/differential-equations-lab/manifest.json`
-
-**Destination in the repository:** `models/differential-equations-lab/manifest.json`
-
-Copy the complete contents of the code block below into the existing file at that path. Keep the original filename and extension in GitHub; this `.md` file is only a convenient carrier.
-
-```json
 {
   "schemaVersion": 1,
   "id": "differential-equations-lab",
@@ -35,4 +28,3 @@ Copy the complete contents of the code block below into the existing file at tha
     "notes": "Original educational equations; engine and Chromium browser tests passed locally. Instructional review remains pending. Not a Vensim transcription."
   }
 }
-```
