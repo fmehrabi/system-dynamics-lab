@@ -105,20 +105,29 @@ collapse:{
  ['D','K','−','M240 390 C320 450 440 450 520 390',380,435],
  ['K','A','+','M520 350 C500 320 485 300 475 285',500,325],
  ['K','D','+','M520 380 C450 300 310 300 240 350',380,315]
- ],loops:[['R',380,145],['B₁',380,195],['B₂',260,310],['B₃',380,365]]
+ ],loops:[['R',380,125],['B₁',380,184],['B₂',260,310],['B₃',380,365]]
 }
 };
+function scaleCldY(y){return y*.68;}
+function scaleCldPath(d){
+ return d.replace(/([MCV])([^A-Za-z]*)/g,(match,command,coords)=>{
+  let i=0;
+  return command+coords.replace(/-?\d+(?:\.\d+)?/g,n=>{
+   const scaled=(command==='V'||i%2===1)?Number(n)*.68:Number(n);i++;return String(scaled);
+  });
+ });
+}
 function cldNode(n){
- const [id,x,y,label,w=180]=n,lines=label.split('|'),h=lines.length>1?58:50;
+ const [id,x,rawY,label,w=180]=n,lines=label.split('|'),h=lines.length>1?58:50,y=scaleCldY(rawY);
  const startY=y-((lines.length-1)*8)+5;
  return '<g class="cld-variable" data-node="'+id+'"><rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="13" class="cld-node-bg"/><text x="'+x+'" y="'+startY+'" text-anchor="middle" class="cld-node-label">'+lines.map((line,i)=>'<tspan x="'+x+'" dy="'+(i===0?0:16)+'">'+esc(line)+'</tspan>').join('')+'</text></g>';
 }
 function cldLink(link){
- const [from,to,sign,d,sx,sy,delay]=link;
- return '<g class="cld-link-group"><path d="'+d+'" class="cld-link" marker-end="url(#cld-arrow)"><title>'+esc(from)+' influences '+esc(to)+' ('+sign+')</title></path><path d="'+d+'" class="pilot-motion causal-motion"/><g class="cld-polarity" transform="translate('+sx+' '+sy+')"><circle r="11"/><text y="5" text-anchor="middle">'+sign+'</text></g>'+(delay?'<g class="cld-delay" transform="translate('+delay[0]+' '+delay[1]+')"><rect x="-12" y="-10" width="24" height="20" rx="7"/><text y="5" text-anchor="middle">Ⅱ</text></g>':'')+'</g>';
+ const [from,to,sign,d,sx,rawY,delay]=link,y=scaleCldY(rawY),path=scaleCldPath(d);
+ return '<g class="cld-link-group"><path d="'+path+'" class="cld-link" marker-end="url(#cld-arrow)"><title>'+esc(from)+' influences '+esc(to)+' ('+sign+')</title></path><path d="'+path+'" class="pilot-motion causal-motion"/><g class="cld-polarity" transform="translate('+sx+' '+y+')"><circle r="11"/><text y="5" text-anchor="middle">'+sign+'</text></g>'+(delay?'<g class="cld-delay" transform="translate('+delay[0]+' '+scaleCldY(delay[1])+')"><rect x="-12" y="-10" width="24" height="20" rx="7"/><text y="5" text-anchor="middle">Ⅱ</text></g>':'')+'</g>';
 }
 function cldLoop(loop){
- const [label,x,y]=loop;
+ const [label,x,rawY]=loop,y=scaleCldY(rawY);
  return '<g class="cld-loop" transform="translate('+x+' '+y+')"><circle r="20"/><text y="5" text-anchor="middle">'+label+'</text></g>';
 }
 function cld(mode){

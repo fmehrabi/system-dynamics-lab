@@ -364,7 +364,7 @@
 .cld-card .panel-head p{font-size:10px;color:var(--text-muted);margin:3px 0 0}
 .cld-legend{display:flex;gap:5px 10px;justify-content:flex-end;flex-wrap:wrap;font-size:10px;color:var(--text-muted);white-space:nowrap}
 .cld-card .lab-inner{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;padding:0 8px}
-.cld-diagram{display:block;width:100%;height:clamp(250px,32vh,320px);max-height:none;overflow:visible}
+.cld-diagram{display:block;width:100%;height:clamp(230px,30vh,300px);max-height:none;overflow:visible}
 .cld-node-bg{fill:var(--surface);stroke:var(--border);stroke-width:1.35}
 .cld-node-label{font-size:15px;font-weight:650;fill:var(--heading);letter-spacing:.005em}
 .cld-link{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
