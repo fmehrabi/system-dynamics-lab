@@ -141,3 +141,54 @@
  .dashboard-details #substitution math{font-size:15px}
  .lab-mechanism{padding:4px 6px;margin:3px 0 2px}
 }
+
+/* Native site-style diagrams: pilot for exponential growth. */
+.differential-dashboard [hidden]{display:none!important}
+.pilot-sidebar{display:flex;flex-direction:column;gap:8px;background:transparent;padding:0;box-shadow:none;border:0}
+.pilot-time{padding:10px}
+.pilot-sidebar #parameters .panel-head{padding:9px 10px 3px;gap:2px}
+.pilot-sidebar #parameters h2{font-size:14px;line-height:1.25}
+.pilot-sidebar #parameters p{font-size:10px;line-height:1.3}
+.pilot-sidebar #controls{padding:0 10px}
+.pilot-sidebar .control-item{padding:6px 0}
+.pilot-sidebar .control-label strong,.pilot-sidebar .control-top output{font-size:10px}
+.pilot-sidebar .control-label small,.pilot-sidebar .range-minmax{font-size:9px}
+.pilot-sidebar .control-item input[type=range]{margin:4px 0 0}
+.pilot-sidebar .scenario-actions{padding:5px 10px}
+.pilot-sidebar #restoreDefaults{width:100%;white-space:normal}
+.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#stockFlowPanel{grid-column:auto}
+.visual-card .panel-head,.visual-heading{padding:7px 10px 3px}
+.visual-card .lab-inner{padding:0 6px}
+.visual-card .pilot-diagram{display:block;width:100%;height:clamp(125px,11vw,158px);max-height:none}
+.chart-card .lab-plot svg{height:clamp(135px,12vw,175px)}
+.dashboard-details{grid-template-columns:minmax(0,1fr)}
+.dashboard-details .inspect-panel{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
+.dashboard-details .inspect-title,.dashboard-details h2,.dashboard-details .inspector-foot,.dashboard-details .lab-mechanism{grid-column:1/-1}
+.dashboard-details #equation{grid-column:1;grid-row:4}
+.dashboard-details #substitution{grid-column:2;grid-row:4}
+.dashboard-details .math-caption{grid-row:3}
+.pilot-node,.pilot-parameter,.pilot-stock{stroke:var(--border);fill:var(--surface);stroke-width:1.2}
+.pilot-parameter{stroke:var(--accent);fill:var(--surface-accent)}
+.pilot-stock{fill:var(--stock);stroke:var(--stock-edge);stroke-width:1.6}
+.pilot-label{font-size:12px;font-weight:650;fill:var(--heading)}
+.pilot-meta{font-size:8px;font-weight:700;letter-spacing:.075em;fill:var(--text-muted)}
+.pilot-value{font-size:12px;font-weight:700;fill:var(--heading-strong)}
+.pilot-cloud,.pilot-valve{fill:var(--page-bg);stroke:var(--accent);stroke-width:1.5}
+.pilot-pipe{fill:none;stroke:var(--accent);stroke-width:4}
+.pilot-dependency{fill:none;stroke:var(--muted-ink);stroke-width:1.5;stroke-dasharray:5 4}
+.pilot-causal{fill:none;stroke:var(--accent);stroke-width:2}
+.pilot-polarity{font-size:18px;font-weight:750;fill:var(--accent)}
+.pilot-loop{fill:var(--surface-accent);stroke:var(--accent);stroke-width:1.2}
+.pilot-loop-label{font-size:18px;font-weight:750;fill:var(--accent)}
+.pilot-motion{fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:7 20;stroke-linecap:round;opacity:0;pointer-events:none}
+.flow-motion{stroke:var(--page-bg);stroke-width:2.4}
+.dependency-motion{stroke-width:2;stroke-dasharray:4 15}
+.causal-motion{stroke:var(--page-bg);stroke-width:1.6}
+.simulation-running .pilot-motion{opacity:.9;animation:pilot-direction .85s linear infinite}
+@keyframes pilot-direction{to{stroke-dashoffset:-54}}
+@media(prefers-reduced-motion:reduce){.simulation-running .pilot-motion{animation:none;opacity:0}}
+#cldPanel .diagram-footer{margin-top:auto}
+#cldUnavailable{font-size:11px;color:var(--text-muted);padding:12px}
+@media(min-width:1150px) and (max-height:820px){.visual-card .pilot-diagram{height:122px}.chart-card .lab-plot svg{height:137px}.dashboard-details .inspect-panel{padding:5px 10px}.dashboard-details .lab-mechanism{margin:2px 0}.dashboard-details .math-display{min-height:30px}.pilot-sidebar .lab-inspect p{display:none}}
+@media(max-width:700px){.visual-grid{grid-template-columns:minmax(0,1fr)}.pilot-sidebar{position:static}.dashboard-details .inspect-panel{display:block}.visual-card .pilot-diagram{height:auto;max-height:200px}.chart-card .lab-plot svg{height:auto;max-height:200px}}
