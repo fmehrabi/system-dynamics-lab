@@ -51,8 +51,8 @@
 #substitution{background:var(--surface-accent)}
 .math-display .math-units{font:11px/1.3 inherit;color:var(--text-muted);padding-left:7px;white-space:nowrap}
 .math-result{color:var(--accent);font-weight:700}
-@media(max-width:1050px){.dashboard-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.compact-kpis{grid-column:1/-1}.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#stockFlowPanel{grid-column:1/-1}.visual-card #tank{height:180px}.chart-card .lab-plot svg{height:200px}}
-@media(max-width:650px){.dashboard-toolbar,.visual-grid,.dashboard-details,.dashboard-exercises{grid-template-columns:minmax(0,1fr);gap:9px}.compact-kpis,#stockFlowPanel{grid-column:auto}.visual-card #tank,.chart-card .lab-plot svg{height:auto;max-height:210px}.dashboard-details .control-list{grid-template-columns:minmax(0,1fr)}.math-display{justify-content:flex-start}.math-display math{margin-inline:auto}}
+@media(max-width:1050px){.dashboard-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.compact-kpis{grid-column:1/-1}.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-card #tank{height:180px}.chart-card .lab-plot svg{height:200px}}
+@media(max-width:650px){.dashboard-toolbar,.visual-grid,.dashboard-details,.dashboard-exercises{grid-template-columns:minmax(0,1fr);gap:9px}.compact-kpis,.visual-card #tank,.chart-card .lab-plot svg{height:auto;max-height:210px}.dashboard-details .control-list{grid-template-columns:minmax(0,1fr)}.math-display{justify-content:flex-start}.math-display math{margin-inline:auto}}
 
 /* One-screen learning dashboard — local to this model. */
 .compact-dashboard{grid-template-columns:184px minmax(0,1fr);align-items:start;gap:10px}
@@ -256,7 +256,7 @@
 .sidebar-extra #parameters h2{font-size:13px}
 .sidebar-extra .compact-events{margin-bottom:8px}
 .visual-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:stretch}
-.visual-grid>#stockFlowPanel,.visual-grid>#cldPanel,.visual-grid>#equationPanel{grid-column:span 2;min-width:0}
+.visual-grid>#cldPanel,.visual-grid>#equationPanel{grid-column:span 2;min-width:0}
 .visual-grid>#stockPanel,.visual-grid>#ratePanel{grid-column:span 3;min-width:0}
 .visual-card .panel-head,.visual-heading{padding:10px 11px 6px}
 .visual-card h2{font-size:15px;margin:0;line-height:1.25}
@@ -286,7 +286,7 @@
  .compact-dashboard{--rail-width:135px}
  .compact-dashboard[data-controls=expanded]{--rail-width:210px}
  .visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .visual-grid>#stockFlowPanel,.visual-grid>#cldPanel,.visual-grid>#stockPanel,.visual-grid>#ratePanel{grid-column:span 1}
+ .visual-grid>#cldPanel,.visual-grid>#stockPanel,.visual-grid>#ratePanel{grid-column:span 1}
  .visual-grid>#equationPanel{grid-column:1/-1}
  .equation-content{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
  .equation-content .math-caption{grid-row:1}
@@ -295,7 +295,7 @@
 }
 @media(max-width:700px){
  .compact-dashboard,.compact-dashboard[data-controls=expanded],.visual-grid{grid-template-columns:minmax(0,1fr)}
- .visual-grid>#stockFlowPanel,.visual-grid>#cldPanel,.visual-grid>#equationPanel,.visual-grid>#stockPanel,.visual-grid>#ratePanel{grid-column:auto}
+ .visual-grid>#cldPanel,.visual-grid>#equationPanel,.visual-grid>#stockPanel,.visual-grid>#ratePanel{grid-column:auto}
  .simulation-sidebar.pilot-sidebar{position:static;max-height:none;overflow:visible}
  .sidebar-extra{max-height:50dvh}
  .pilot-time .lab-buttons{grid-template-columns:repeat(4,minmax(0,1fr))}
