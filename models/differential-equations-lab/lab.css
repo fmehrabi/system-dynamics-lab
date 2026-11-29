@@ -192,3 +192,43 @@
 #cldUnavailable{font-size:11px;color:var(--text-muted);padding:12px}
 @media(min-width:1150px) and (max-height:820px){.visual-card .pilot-diagram{height:122px}.chart-card .lab-plot svg{height:137px}.dashboard-details .inspect-panel{padding:5px 10px}.dashboard-details .lab-mechanism{margin:2px 0}.dashboard-details .math-display{min-height:30px}.pilot-sidebar .lab-inspect p{display:none}}
 @media(max-width:700px){.visual-grid{grid-template-columns:minmax(0,1fr)}.pilot-sidebar{position:static}.dashboard-details .inspect-panel{display:block}.visual-card .pilot-diagram{height:auto;max-height:200px}.chart-card .lab-plot svg{height:auto;max-height:200px}}
+
+/* Fit the four-panel pilot without removing charts or their data. */
+@media(min-width:1150px){
+ .differential-dashboard .headline{padding:8px 4px;gap:10px}
+ .differential-dashboard .headline h1{font-size:27px;margin:0 0 3px}
+ .differential-dashboard .headline .eyebrow{margin-bottom:3px}
+ .dashboard-main,.visual-grid{gap:7px}
+ .dashboard-toolbar>.compact-selection{grid-template-columns:auto minmax(135px,190px) minmax(0,1fr) auto;gap:4px 8px;padding:6px 10px}
+ .compact-selection>.section-index{display:none}
+ .compact-selection>details{grid-column:auto;margin:0;font-size:10px}
+ .compact-selection>details[open]{grid-column:1/-1}
+ .compact-selection select{padding:3px 6px}
+ .visual-card .panel-head,.visual-heading{padding:6px 10px 3px;align-items:center}
+ .visual-card .panel-head .section-index{margin:0}
+ .visual-card .panel-head p{display:none}
+ .visual-card h2{font-size:14px;line-height:1.25;margin:1px 0 0}
+ .visual-card .pilot-diagram,.visual-card #tank{height:clamp(105px,17vh,150px);max-height:none}
+ .chart-card .lab-plot svg{height:clamp(112px,18vh,156px);max-height:none}
+ .visual-card .diagram-footer{padding:3px 9px}
+ .chart-card .chart-caption,.chart-card .secondary-heading{padding:2px 9px;min-height:19px}
+ .chart-card .chart-key,.chart-card .lab-note{padding:3px 9px;margin:2px 0}
+ .stock-live-state{margin:2px 8px 4px;padding:4px 6px}
+ .stock-live-state>.section-index{margin-bottom:2px}
+ .stock-live-state .kpi b{line-height:1.15}
+ .dashboard-details .inspect-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 10px;padding:6px 10px}
+ .dashboard-details h2{grid-column:1;grid-row:1;margin:0;align-self:center;font-size:14px}
+ .dashboard-details .inspect-title{grid-column:2;grid-row:1;margin:0;justify-content:flex-end;gap:8px}
+ .dashboard-details .math-caption{grid-row:2;margin:1px 0;font-size:8px}
+ .dashboard-details #equation,.dashboard-details #substitution{grid-row:3;margin:0;min-height:32px;padding:2px 6px}
+ .dashboard-details .inspector-foot{margin:1px 0;line-height:1.25}
+ .dashboard-details .lab-mechanism{margin:1px 0;padding:3px 6px;line-height:1.25}
+}
+@media(min-width:1150px) and (max-height:820px){
+ .visual-card .pilot-diagram,.visual-card #tank{height:108px}
+ .chart-card .lab-plot svg{height:118px}
+ .differential-dashboard .headline p{font-size:11px;line-height:1.3}
+ .pilot-sidebar .lab-inspect{margin-top:8px;padding-top:7px}
+ .pilot-sidebar .time-inspector progress{margin:6px 0}
+ .pilot-sidebar #parameters .panel-head p{font-size:10px}
+}

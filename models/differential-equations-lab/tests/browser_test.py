@@ -38,8 +38,10 @@ with sync_playwright() as p:
             assert abs(panels[0]['y']-cld['y'])<3
             assert abs(panels[1]['y']-panels[2]['y'])<3
             assert panels[0]['x']<cld['x'] and panels[1]['x']<panels[2]['x']
+            for box in [*panels, cld]:
+                assert box['y']>=0 and box['y']+box['height']<=height, (width, height, box)
             details=page.locator('.dashboard-details').bounding_box()
-            assert details['y']+details['height']<=height
+            assert details['y']+details['height']<=height, (width, height, details, panels, cld)
             page.evaluate('document.documentElement.style.scrollBehavior="auto"; document.querySelector(".dashboard-main").style.minHeight="1800px"; window.scrollTo(0,350)')
             page.wait_for_timeout(100)
             assert 55<sidebar.bounding_box()['y']<90
