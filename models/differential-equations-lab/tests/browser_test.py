@@ -114,5 +114,20 @@ with sync_playwright() as p:
         assert page.locator('html').get_attribute('data-theme')!=old
         assert not errors,errors
         page.close()
+    # Route each dedicated card to the same workspace with its own query parameter.
+    for mode,title in [["growth","Exponential Growth"],["goal","Goal-Seeking"],["logistic","S-Shaped Growth"],["oscillation","Oscillation"],["growthOsc","Growth with Oscillation"],["collapse","Overshoot and Collapse"]]:
+        page=browser.new_page(viewport={'width':1366,'height':768})
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.route('https://lab.test/**',lambda route:route.fulfill(content_type='text/html',body=html))
+        page.goto('https://lab.test/?behavior='+mode)
+        assert page.locator('#mode').input_value()==mode
+        assert page.locator('#mode').is_disabled()
+        assert page.locator('#workspaceTitle').inner_text()==title
+        assert page.locator('#systemCld').get_attribute('data-mode')==mode
+        page.locator('#step').click()
+        assert page.locator('#time').inner_text().startswith('0.05')
+        assert not errors,errors
+        page.close()
     browser.close()
 print('PASS: six CLD-only behaviors, no SFD markup, scenario comparison, equations, layout, history, theme and animation.')

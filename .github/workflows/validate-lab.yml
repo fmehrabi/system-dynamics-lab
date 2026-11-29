@@ -6,6 +6,8 @@ on:
   pull_request:
     paths:
       - 'models/**'
+      - 'assets/**'
+      - 'index.html'
       - 'tests/**'
       - 'shared/**'
       - '.github/workflows/validate-lab.yml'
@@ -27,4 +29,5 @@ jobs:
       - run: python tests/test_registry.py
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
+      - run: python tests/library_test.py
       - run: python models/differential-equations-lab/tests/browser_test.py

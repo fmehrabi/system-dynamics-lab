@@ -31,3 +31,7 @@ The six behavior pages use a two-by-two learning layout: CLD and differential eq
 ## Classic circular CLDs (0.10.0)
 
 The layout follows the handout's circular visual grammar, with labels instead of boxes. In logistic, oscillatory growth and collapse, relative net growth rate g = rA (A = 1−X/K in instantaneous cases) distinguishes reinforcing and limiting paths. The direct X-to-net-growth link at fixed g has polarity ±; R* reinforces when g is positive. Oscillation has two modeled first-order lags; in growth with oscillation both X and K feed the same adequacy lag. Collapse includes the local balancing loop K → capacity erosion → K implied by the implemented erosion law. These are structural summaries, not exact copies of the handout or material-flow diagrams. Animated highlights indicate causal direction only and are disabled on pause or with reduced motion. The numerical engine and scenario behavior are unchanged.
+
+## Independent library entries
+
+Each of the six behavior cards opens this workspace with a validated `?behavior=` query parameter. The behavior selector is locked on dedicated entry points; the original unqualified workspace remains available for switching between all modes. Each session has its own in-memory scenarios. Card previews use the default engine trajectories and the current CLD geometry. The six entries remain draft educational models pending instructional review.

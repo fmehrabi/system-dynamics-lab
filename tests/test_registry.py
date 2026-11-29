@@ -23,3 +23,20 @@ for item in registry['models']:
     assert (model_dir / 'app.js').is_file()
     assert (model_dir / 'preview.png').is_file() or (root / item['thumbnail'].removeprefix('./')).is_file()
 print(f'PASS: {len(registry["models"])} registered model package(s), paths and manifests valid.')
+
+# Shared-package behavior entry points are validated independently of package IDs.
+from urllib.parse import urlsplit, parse_qs
+variant_ids = set(seen)
+for package in registry['models']:
+    for variant in package.get('variants', []):
+        assert variant['id'] not in variant_ids
+        variant_ids.add(variant['id'])
+        url = urlsplit(variant['path'])
+        assert url.path == package['path']
+        assert parse_qs(url.query) == {'behavior': [variant['mode']]}
+        assert (root / variant['thumbnail'].removeprefix('./')).is_file()
+        assert variant['title'] and variant['description'] and variant['tags']
+lab = next(m for m in registry['models'] if m['id']=='differential-equations-lab')
+assert {v['mode'] for v in lab['variants']} == {'growth','goal','logistic','oscillation','growthOsc','collapse'}
+assert len(lab['variants']) == 6
+print('PASS: six distinct behavior entries and preview paths.')

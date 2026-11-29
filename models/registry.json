@@ -27,7 +27,7 @@
       "description": "Explore six classic dynamic behavior patterns through clear causal loop diagrams, live charts and differential equations.",
       "category": "Foundations of System Dynamics",
       "status": "draft",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "path": "./models/differential-equations-lab/",
       "manifest": "./models/differential-equations-lab/manifest.json",
       "thumbnail": "./models/differential-equations-lab/preview.svg",
@@ -37,7 +37,99 @@
         "Feedback",
         "Live Simulation"
       ],
-      "order": 2
+      "order": 2,
+      "variants": [
+        {
+          "id": "exponential-growth",
+          "mode": "growth",
+          "title": "Exponential Growth",
+          "description": "Explore how reinforcing feedback generates accelerating growth. Change the initial system level and fractional growth rate, and compare trajectories.",
+          "path": "./models/differential-equations-lab/?behavior=growth",
+          "thumbnail": "./assets/model-previews/exponential-growth.svg",
+          "tags": [
+            "Reinforcing Feedback",
+            "Proportional Growth",
+            "Differential Equations",
+            "CLD"
+          ],
+          "order": 2
+        },
+        {
+          "id": "goal-seeking",
+          "mode": "goal",
+          "title": "Goal-Seeking",
+          "description": "Discover how balancing feedback closes the gap between the current system level and a desired goal. Experiment with the adjustment rate and target.",
+          "path": "./models/differential-equations-lab/?behavior=goal",
+          "thumbnail": "./assets/model-previews/goal-seeking.svg",
+          "tags": [
+            "Balancing Feedback",
+            "Goal Adjustment",
+            "Differential Equations",
+            "CLD"
+          ],
+          "order": 3
+        },
+        {
+          "id": "s-shaped-growth",
+          "mode": "logistic",
+          "title": "S-Shaped Growth",
+          "description": "Investigate how reinforcing growth slows as resources become limited. Adjust carrying capacity and growth rate to explore the transition toward saturation.",
+          "path": "./models/differential-equations-lab/?behavior=logistic",
+          "thumbnail": "./assets/model-previews/s-shaped-growth.svg",
+          "tags": [
+            "Carrying Capacity",
+            "Logistic Growth",
+            "Differential Equations",
+            "CLD"
+          ],
+          "order": 4
+        },
+        {
+          "id": "oscillation",
+          "mode": "oscillation",
+          "title": "Oscillation",
+          "description": "Explore how delays in perception and corrective action can produce oscillations around a goal. Compare the effects of delay and correction strength.",
+          "path": "./models/differential-equations-lab/?behavior=oscillation",
+          "thumbnail": "./assets/model-previews/oscillation.svg",
+          "tags": [
+            "Balancing Feedback",
+            "Time Delay",
+            "Differential Equations",
+            "CLD"
+          ],
+          "order": 5
+        },
+        {
+          "id": "growth-with-oscillation",
+          "mode": "growthOsc",
+          "title": "Growth with Oscillation",
+          "description": "Investigate how delayed resource feedback allows growth to overshoot carrying capacity and oscillate. Experiment with growth and perception delays.",
+          "path": "./models/differential-equations-lab/?behavior=growthOsc",
+          "thumbnail": "./assets/model-previews/growth-with-oscillation.svg",
+          "tags": [
+            "Overshoot",
+            "Delayed Feedback",
+            "Differential Equations",
+            "CLD"
+          ],
+          "order": 6
+        },
+        {
+          "id": "overshoot-and-collapse",
+          "mode": "collapse",
+          "title": "Overshoot and Collapse",
+          "description": "Discover how growth erodes carrying capacity and can lead to decline after overshoot. Compare the effects of growth and capacity erosion.",
+          "path": "./models/differential-equations-lab/?behavior=collapse",
+          "thumbnail": "./assets/model-previews/overshoot-and-collapse.svg",
+          "tags": [
+            "Resource Depletion",
+            "Capacity Erosion",
+            "Differential Equations",
+            "CLD"
+          ],
+          "order": 7
+        }
+      ]
     }
   ]
 }

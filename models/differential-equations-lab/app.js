@@ -1,7 +1,9 @@
 (function app(){
 'use strict';
 const E=window.SDExplorerEngine,$=id=>document.getElementById(id), fmt=v=>Math.abs(v)>=10000?v.toExponential(2):v.toFixed(2);
-let p=E.defaults("growth"),rows=[],events=[],timer=null,inspection=null;
+const requested=new URLSearchParams(location.search).get("behavior");
+const dedicated=Object.hasOwn(E.MODES,requested)?requested:null;
+let p=E.defaults(dedicated||"growth"),rows=[],events=[],timer=null,inspection=null;
 const active=()=>Object.keys(E.controls(p.mode));
 const savedByMode=new Map(), palette=['#9b78c8','#d18a39','#548a53','#d16b87'], dashes=['7 4','3 4','10 3 2 3','2 3'];
 let serial=0;
@@ -147,7 +149,10 @@ $("xValue").textContent=n(x);$("fValue").textContent=(f>0?"+":"")+n(f);$("stockL
 $("events").replaceChildren(...(events.length?events.map(e=>{const li=document.createElement("li");li.textContent="t="+n(e.t)+": "+e.k+" "+n(e.old)+" → "+n(e.v);return li}):[Object.assign(document.createElement("li"),{textContent:"No interventions yet."})]));renderCld(pView);plot("stockChart","X");plot("rateChart","flow");buttons();}
 try{document.documentElement.dataset.theme=localStorage.getItem("sdexplorer-theme")==="dark"?"dark":"light"}catch{}
 $("themeToggle").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("sdexplorer-theme",t)}catch{}};
-$("mode").innerHTML=Object.entries(E.MODES).map(([k,v])=>'<option value="'+k+'">'+v.label+'</option>').join("");$("mode").value=p.mode;$("mode").onchange=()=>{p=E.defaults($("mode").value);$("scenarioStatus").textContent="";controls();renderScenarios();reset();};
+$("mode").innerHTML=Object.entries(E.MODES).map(([k,v])=>'<option value="'+k+'">'+v.label+'</option>').join("");$("mode").value=p.mode;
+const behaviorInfo={"growth":{"title":"Exponential Growth","description":"Explore how reinforcing feedback generates accelerating growth. Change the initial system level and fractional growth rate, and compare trajectories."},"goal":{"title":"Goal-Seeking","description":"Discover how balancing feedback closes the gap between the current system level and a desired goal. Experiment with the adjustment rate and target."},"logistic":{"title":"S-Shaped Growth","description":"Investigate how reinforcing growth slows as resources become limited. Adjust carrying capacity and growth rate to explore the transition toward saturation."},"oscillation":{"title":"Oscillation","description":"Explore how delays in perception and corrective action can produce oscillations around a goal. Compare the effects of delay and correction strength."},"growthOsc":{"title":"Growth with Oscillation","description":"Investigate how delayed resource feedback allows growth to overshoot carrying capacity and oscillate. Experiment with growth and perception delays."},"collapse":{"title":"Overshoot and Collapse","description":"Discover how growth erodes carrying capacity and can lead to decline after overshoot. Compare the effects of growth and capacity erosion."}};
+if(dedicated){const info=behaviorInfo[dedicated];$("workspaceTitle").textContent=info.title;$("workspaceDescription").textContent=info.description;document.title="System Dynamics Lab | "+info.title;$("mode").disabled=true;}
+$("mode").onchange=()=>{p=E.defaults($("mode").value);$("scenarioStatus").textContent="";controls();renderScenarios();reset();};
 $("play").onclick=()=>{if(timer!==null||rows.at(-1).t>=E.FINAL)return;inspection=null;render();timer=setInterval(()=>tick(Number($("speed").value)*2),100);buttons()}; // 1× advances one simulation unit per wall-clock second
 $("pause").onclick=stop;$("step").onclick=()=>tick();$("reset").onclick=reset;$("tangent").onchange=render;
 $("csv").onclick=()=>{const keys=["t","X","flow","inflow","outflow","accumulated","P","F","A","K","dP","dF","dA","dK","rate","target","delay","erosion"];const csv=keys.join(",")+"\n"+rows.map(r=>keys.map(k=>r[k]).join(",")).join("\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"})),a=document.createElement("a");a.href=url;a.download=p.mode+"-experiment.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
