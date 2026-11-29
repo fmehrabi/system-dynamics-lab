@@ -390,7 +390,7 @@
 .chart-card .lab-plot svg{height:clamp(180px,23vh,240px);max-height:none}
 .chart-card .chart-key,.chart-card .lab-note{margin-top:auto}
 @media(min-width:1150px) and (max-height:820px){
- .cld-diagram{height:250px}.chart-card .lab-plot svg{height:180px}
+ .cld-diagram{height:250px}.chart-card .lab-plot svg{height:170px}
  .cld-card .panel-head,.visual-heading{padding:8px 10px 4px}
  .stock-live-state{margin-bottom:5px;padding:4px 7px}
 }

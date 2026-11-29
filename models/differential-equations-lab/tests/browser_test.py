@@ -34,6 +34,11 @@ with sync_playwright() as p:
                 for b in boxes[i+1:]:
                     overlap=a['x']<b['x']+b['w'] and a['x']+a['w']>b['x'] and a['y']<b['y']+b['h'] and a['y']+a['h']>b['y']
                     assert not overlap,(mode,a,b)
+            markers=page.locator('#systemCld .cld-polarity circle, #systemCld .cld-delay rect, #systemCld .cld-loop circle').evaluate_all("els=>els.map(e=>{const b=e.getBBox();return {x:b.x,y:b.y,w:b.width,h:b.height}})")
+            for marker in markers:
+                for node in boxes:
+                    overlap=marker['x']<node['x']+node['w'] and marker['x']+marker['w']>node['x'] and marker['y']<node['y']+node['h'] and marker['y']+marker['h']>node['y']
+                    assert not overlap,(mode,marker,node)
             assert page.locator('#equation math mfrac').count()>=1
             assert page.locator('#systemCld .cld-loop').count()>=1
             page.locator('#openGuide').click()
