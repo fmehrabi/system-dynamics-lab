@@ -25,6 +25,6 @@
   "validation": {
     "status": "draft-six-behaviors",
     "vensimComparison": false,
-    "notes": "Educational models inspired by qualitative behavior diagrams; not a Vensim transcription. Engine checks passed; browser and instructional review pending."
+    "notes": "Original educational models inspired by qualitative diagrams; not a Vensim transcription. Default trajectories and parameter-corner checks passed; instructional review remains pending."
   }
 }

@@ -10,5 +10,6 @@ assert.ok(turns(get('oscillation'))>=4);
 assert.ok(turns(get('growthOsc'))>=2&&Math.max(...get('growthOsc').map(r=>r.X))>100);
 const c=get('collapse');assert.ok(Math.max(...c.map(r=>r.X))>4*c[0].X&&c.at(-1).X<Math.max(...c.map(r=>r.X))/3);assert.ok(c.every((r,i)=>!i||r.K<=c[i-1].K));
 const p=E.defaults('oscillation'),last=E.advance(E.row(0,p.initial,p),p),next=E.row(last.t,last.X,{...p,target:110},p.initial,last);near(next.X,last.X);near(next.P,last.P);near(next.F,last.F);
+for(const mode of Object.keys(E.MODES)){const k=Object.entries(E.controls(mode));for(let mask=0;mask<2**k.length;mask++){const p=Object.fromEntries(k.map(([name,v],i)=>[name,v[(mask>>i)&1?3:2]]));const r=E.simulate({mode,...p}).rows;assert.ok(r.every(s=>Number.isFinite(s.X)&&s.X>=0&&s.K>0),mode+' corner '+mask);}}
 assert.throws(()=>E.simulate({rate:9}));
 console.log('PASS: six dynamic behaviors, state continuity, Euler accounting, bounds.');

@@ -336,3 +336,5 @@
 @media(min-width:1150px) and (max-height:820px){.visual-card .pilot-diagram{height:178px}.chart-card .lab-plot svg{height:163px}.equation-content{gap:3px;padding:4px 7px 8px}.equation-content .math-display{padding:2px}.equation-content .math-display math{font-size:14px}}
 @media(min-width:701px) and (max-width:1149px){.compact-dashboard,.compact-dashboard[data-controls=expanded]{--rail-width:185px}}
 @media(max-width:700px){.compact-dashboard,.compact-dashboard[data-controls=expanded]{grid-template-columns:minmax(0,1fr)}.visual-card .pilot-diagram{height:auto;max-height:260px}.equation-content .math-display math{font-size:17px}}
+
+.pilot-pipe-base{fill:none;stroke:var(--muted-ink);stroke-width:2;opacity:.65}
