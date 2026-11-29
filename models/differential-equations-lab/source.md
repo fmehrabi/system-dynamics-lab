@@ -1,3 +1,10 @@
+# Replacement content: `models/differential-equations-lab/source.md`
+
+**Destination in the repository:** `models/differential-equations-lab/source.md`
+
+Copy the complete contents of the code block below into the existing file at that path. Keep the original filename and extension in GitHub; this `.md` file is only a convenient carrier.
+
+```markdown
 # Differential Equations in Action — original educational model specification
 
 This module is a native browser teaching model, not a transcription of a Vensim MDL. This file is its authoritative source specification.
@@ -16,5 +23,6 @@ This module is a native browser teaching model, not a transcription of a Vensim 
 - The moving tangent represents the derivative of the continuous equation at the current state, not a fitted slope.
 - No native Vensim file exists for these original equations. Not validated against Vensim. Draft until browser tests and instructional review are complete.
 
-- The time microscope inspects recorded states without altering the simulation. At an intervention time the saved row uses the post-intervention parameters; the vertical rate jump shows the pre- and post-intervention derivative. Pinned trajectories retain their intervention history.
+- The time microscope inspects recorded states without altering the simulation. At an intervention time the saved row uses the post-intervention parameters; the vertical rate jump shows the pre- and post-intervention derivative.
 - The mechanism panel decomposes the logistic equation into rX (growth) minus rX²/K (capacity pressure); these are algebraic contributions to a net flow, not independently measured physical flows.
+```
