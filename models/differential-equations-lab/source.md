@@ -17,4 +17,4 @@ This module is a native browser teaching model, not a transcription of a Vensim 
 - No native Vensim file exists for these original equations. Not validated against Vensim. Draft until browser tests and instructional review are complete.
 
 - The time microscope inspects recorded states without altering the simulation. At an intervention time the saved row uses the post-intervention parameters; the vertical rate jump shows the pre- and post-intervention derivative.
-- The mechanism panel decomposes the logistic equation into rX (growth) minus rX²/K (capacity pressure); these are algebraic contributions to a net flow, not independently measured physical flows.
+- The logistic equation can be decomposed into rX (growth) minus rX²/K (capacity pressure); these are algebraic contributions to a net flow, not independently measured physical flows.

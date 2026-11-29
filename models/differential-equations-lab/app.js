@@ -41,19 +41,17 @@ function renderMath(p,x,f){
 
 }
 
-function renderPilot(p,r){const on=p.mode==="growth";$("growthSfd").toggleAttribute("hidden",!on);$("tank").toggleAttribute("hidden",on);$("growthCld").toggleAttribute("hidden",!on);$("cldUnavailable").toggleAttribute("hidden",on);$("cldTag").textContent=on?"R · REINFORCING":"PILOT";if(on){$("sfdRate").textContent=fmt(p.rate);$("sfdFlow").textContent=fmt(r.flow);$("sfdStock").textContent=fmt(r.X);$("cldFlow").textContent=fmt(r.flow);$("cldStock").textContent=fmt(r.X);}}
-function render(){const r=inspection===null?rows.at(-1):rows[inspection],x=r.X,f=r.flow, liveP=p;const pView={...liveP,rate:r.rate,target:r.target,constant:r.constant};const m=E.MODES[liveP.mode];$("description").textContent=m.description;
-const meaning=pView.mode==="linear"?["Constant inflow",pView.constant,"The rate is independent of X."]:pView.mode==="growth"?["Reinforcing contribution",pView.rate*x,"A larger X makes the positive rate larger."]:pView.mode==="decay"?["Balancing contribution",-pView.rate*x,"The outflow magnitude falls as X falls."]:pView.mode==="goal"?["Gap G − X",pView.target-x,"The sign of the gap sets the direction of adjustment."]:["Unconstrained growth rX",pView.rate*x,"Capacity pressure rX²/K = "+fmt(pView.rate*x*x/pView.target)+" units/time. Net flow is growth minus pressure."];
-$("mechanism").textContent=meaning[0]+": "+fmt(meaning[1])+(pView.mode==="goal"?" units":" units/time")+" · "+meaning[2];
+function renderPilot(p,r){const on=p.mode==="growth";$("growthSfd").toggleAttribute("hidden",!on);$("tank").toggleAttribute("hidden",on);$("growthCld").toggleAttribute("hidden",!on);$("cldUnavailable").toggleAttribute("hidden",on);if(on){$("sfdRate").textContent=fmt(p.rate);$("sfdFlow").textContent=fmt(r.flow);$("sfdStock").textContent=fmt(r.X);$("cldFlow").textContent=fmt(r.flow);$("cldStock").textContent=fmt(r.X);}}
+function render(){const r=inspection===null?rows.at(-1):rows[inspection],x=r.X,f=r.flow, liveP=p;const pView={...liveP,rate:r.rate,target:r.target,constant:r.constant};
 $("feedbackPath").style.display=pView.mode==="linear"?"none":"";
-$("feedbackCaption").textContent=pView.mode==="linear"?"No causal feedback":pView.mode==="growth"?"R · X increases net inflow":pView.mode==="decay"?"B · X increases outflow":pView.mode==="goal"?"B · X reduces the gap":"R + B · growth and capacity pressure";$("feedback").textContent=m.feedback;const n=fmt;renderMath(pView,x,f);$("explanation").textContent=Math.abs(f)<1e-8?"The net flow is zero: the stock is momentarily unchanged.":f>0?"Positive derivative: the stock increases. "+m.description:"Negative derivative: the stock decreases. "+m.description;
-$("xValue").textContent=n(x);$("fValue").textContent=(f>0?"+":"")+n(f);$("stockLiveState").dataset.direction=f>0?"inflow":f<0?"outflow":"steady";$("aValue").textContent=(r.accumulated>0?"+":"")+n(r.accumulated);$("time").textContent=r.t.toFixed(2)+" / "+E.FINAL;$("progress").value=rows.at(-1).t;$("inspectTime").max=rows.length-1;$("inspectTime").value=inspection===null?rows.length-1:inspection;$("inspectLabel").textContent=inspection===null?"LIVE · Latest state":"HISTORY · Read-only state";$("areaNote").textContent="Signed accumulated area = "+n(r.accumulated)+" units. Initial stock + net change = "+n(x)+" units.";
+const n=fmt;renderMath(pView,x,f);
+$("xValue").textContent=n(x);$("fValue").textContent=(f>0?"+":"")+n(f);$("stockLiveState").dataset.direction=f>0?"inflow":f<0?"outflow":"steady";$("aValue").textContent=(r.accumulated>0?"+":"")+n(r.accumulated);$("time").textContent=r.t.toFixed(2)+" / "+E.FINAL;$("progress").value=rows.at(-1).t;$("inspectTime").max=rows.length-1;$("inspectTime").value=inspection===null?rows.length-1:inspection;$("inspectLabel").textContent=inspection===null?"LIVE · Latest state":"HISTORY · Read-only state";$("areaNote").textContent="Net change: "+n(r.accumulated)+" units";
 const target=["goal","logistic"].includes(pView.mode),scale=Math.max(150,x*1.1,target?pView.target*1.1:0),height=Math.max(0,Math.min(148,x/scale*148));$("fill").setAttribute("y",184-height);$("fill").setAttribute("height",height);$("stockLabel").textContent=n(x);$("scaleLabel").textContent="Tank scale: 0 – "+n(scale)+" units";const ty=184-pView.target/scale*148;$("targetLine").style.display=target?"":"none";$("targetLabel").style.display=target?"":"none";$("targetLine").setAttribute("y1",ty);$("targetLine").setAttribute("y2",ty);$("targetLabel").setAttribute("y",ty-5);$("targetLabel").textContent=(pView.mode==="goal"?"G":"K")+" = "+pView.target;
 for(const [id,v] of [["inflow",r.inflow],["outflow",r.outflow]]){$(id).style.opacity=v>0?1:.12;$(id).setAttribute("stroke-width",v>0?2+Math.min(9,Math.log1p(v)):1)}
 $("inLabel").textContent="In: "+n(r.inflow);$("outLabel").textContent="Out: "+n(r.outflow);$("events").replaceChildren(...(events.length?events.map(e=>{const li=document.createElement("li");li.textContent="t="+n(e.t)+": "+e.k+" "+n(e.old)+" → "+n(e.v);return li}):[Object.assign(document.createElement("li"),{textContent:"No interventions yet."})]));renderPilot(pView,r);plot("stockChart","X");plot("rateChart","flow");buttons();}
 try{document.documentElement.dataset.theme=localStorage.getItem("sdexplorer-theme")==="dark"?"dark":"light"}catch{}
 $("themeToggle").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("sdexplorer-theme",t)}catch{}};
-$("mode").innerHTML=Object.entries(E.MODES).map(([k,v])=>'<option value="'+k+'">'+v.label+'</option>').join("");$("mode").value=p.mode;$("mode").onchange=()=>{p={...E.DEFAULTS,mode:$("mode").value};$("prediction").value="";controls();reset()};
+$("mode").innerHTML=Object.entries(E.MODES).map(([k,v])=>'<option value="'+k+'">'+v.label+'</option>').join("");$("mode").value=p.mode;$("mode").onchange=()=>{p={...E.DEFAULTS,mode:$("mode").value};controls();reset()};
 $("play").onclick=()=>{if(timer!==null||rows.at(-1).t>=E.FINAL)return;inspection=null;render();timer=setInterval(()=>tick(Number($("speed").value)*2),100);buttons()}; // 1× advances one simulation unit per wall-clock second
 $("pause").onclick=stop;$("step").onclick=()=>tick();$("reset").onclick=reset;$("tangent").onchange=render;
 $("csv").onclick=()=>{const keys=["t","X","flow","inflow","outflow","accumulated","rate","target","constant"];const csv=keys.join(",")+"\n"+rows.map(r=>keys.map(k=>r[k]).join(",")).join("\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"})),a=document.createElement("a");a.href=url;a.download=p.mode+"-experiment.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
@@ -61,5 +59,16 @@ $("inspectTime").oninput=ev=>{stop();const i=Number(ev.target.value);inspection=
 $("returnLive").onclick=()=>{inspection=null;render()};
 $("restoreDefaults").onclick=()=>{p={...E.DEFAULTS,mode:p.mode};controls();reset()};
 $("feedbackPath").setAttribute("aria-hidden","true");
+function setControlsExpanded(open){
+ const ws=$("workspace"),extra=$("sidebarExtra"),toggle=$("toggleControls");
+ ws.dataset.controls=open?"expanded":"collapsed";extra.hidden=!open;
+ toggle.setAttribute("aria-expanded",String(open));toggle.title=open?"Collapse controls":"Expand controls";
+ toggle.querySelector("span").textContent=open?"Collapse":"Expand";
+ if(open)extra.scrollTop=0;
+}
+$("toggleControls").onclick=()=>setControlsExpanded($("workspace").dataset.controls!=="expanded");
+$("parametersNav").onclick=ev=>{ev.preventDefault();setControlsExpanded(true);$("parameters").scrollIntoView({block:"nearest",behavior:"auto"});};
+$("simulationSidebar").addEventListener("keydown",ev=>{if(ev.key==="Escape"&&$("workspace").dataset.controls==="expanded"){setControlsExpanded(false);$("toggleControls").focus();}});
+setControlsExpanded(false);
 controls();reset();
 })();
