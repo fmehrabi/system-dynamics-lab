@@ -35,6 +35,8 @@ with sync_playwright() as p:
             page.locator('#saveScenario').click()
             assert page.locator('#stockChart .saved-curve').count()==1
             assert page.locator('#rateChart .saved-curve').count()==1
+            baseline_x=page.locator('#stockChart .saved-curve').first.get_attribute('data-end-value')
+            baseline_f=page.locator('#rateChart .saved-curve').first.get_attribute('data-end-value')
             page.locator('#newScenario').click()
             assert page.locator('#stockChart .saved-curve').count()==1
             page.locator('#p-rate').fill('0.35')
@@ -42,6 +44,9 @@ with sync_playwright() as p:
             page.locator('#saveScenario').click()
             assert page.locator('#stockChart .saved-curve').count()==2
             assert page.locator('#rateChart .saved-curve').count()==2
+            assert page.locator('#stockChart .saved-curve').first.get_attribute('data-end-value')==baseline_x
+            assert page.locator('#rateChart .saved-curve').first.get_attribute('data-end-value')==baseline_f
+            assert page.locator('#stockChart .saved-curve').first.get_attribute('data-end-time')=='0.05'
             page.locator('#savedScenarios input').first.uncheck()
             assert page.locator('#stockChart .saved-curve').count()==1
             page.locator('#savedScenarios input').first.check()
