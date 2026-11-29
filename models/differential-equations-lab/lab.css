@@ -1,3 +1,10 @@
+# Replacement content: `models/differential-equations-lab/lab.css`
+
+**Destination in the repository:** `models/differential-equations-lab/lab.css`
+
+Copy the complete contents of the code block below into the existing file at that path. Keep the original filename and extension in GitHub; this `.md` file is only a convenient carrier.
+
+```css
 /* Model-local styling; shared workspace and theme tokens are unchanged. */
 .lab-inner{padding:8px 20px 16px}.lab-inner label{display:block;color:var(--heading);font-weight:650;margin:5px 0}.lab-inner select,.lab-inner textarea,.lab-buttons select{background:var(--page-bg);color:var(--heading);border:1px solid var(--border);border-radius:6px;padding:8px;font:inherit}.lab-inner select,.lab-inner textarea{width:100%}.lab-inner textarea{resize:vertical}.lab-inner p{color:var(--text-soft);margin:8px 0}.lab-inner svg{width:100%;max-height:260px;display:block}.lab-equation{font-size:clamp(12px,1.25vw,17px);margin:8px 0}.lab-buttons{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lab-buttons label{font-size:10px}.lab-buttons select{padding:4px}.lab-buttons button:disabled,.scenario-actions button:disabled{opacity:.45;cursor:not-allowed}.lab-plot{padding:0 9px}.lab-plot svg{width:100%;height:auto;display:block;overflow:visible}.lab-note{font-size:10px;color:var(--text-muted);padding:0 20px;margin:5px 0}.lab-events{font-size:11px;max-height:110px;overflow:auto;margin:6px 0;padding-left:22px}.time-inspector progress{width:100%;height:8px;margin:10px 0;accent-color:var(--accent)}details{margin-top:12px;color:var(--text-soft);font-size:12px}summary{cursor:pointer;color:var(--accent);font-weight:650}details p{margin:8px 0}.kpi b{font-size:clamp(15px,2vw,22px);overflow-wrap:anywhere}.lab-inner #challenge{margin:0 0 12px;color:var(--heading)}@media(max-width:600px){.lab-inner{padding:8px 12px 14px}.lab-buttons{gap:5px}.lab-plot{padding:0 3px}.kpi{padding:7px}.topactions>a{display:none}.chart-sticky{position:static}}
 .lab-mechanism{margin:10px 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface-accent);color:var(--heading);font-size:12px}.lab-inspect{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}.lab-inspect p{font-size:10px;color:var(--text-muted);margin:7px 0 0}.lab-inspect input:disabled,.control-item input:disabled{opacity:.5;cursor:not-allowed}.lab-inspect button:disabled{opacity:.45;cursor:not-allowed}.lab-plot svg{max-height:240px}.lab-inner svg#tank{max-height:300px}.diagram-panel .info-tag{max-width:38%;white-space:normal;text-align:right}.lab-inner textarea{color:var(--heading)}
@@ -53,3 +60,92 @@
 .math-result{color:var(--accent);font-weight:700}
 @media(max-width:1050px){.dashboard-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.compact-kpis{grid-column:1/-1}.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#stockFlowPanel{grid-column:1/-1}.visual-card #tank{height:180px}.chart-card .lab-plot svg{height:200px}}
 @media(max-width:650px){.dashboard-toolbar,.visual-grid,.dashboard-details,.dashboard-exercises{grid-template-columns:minmax(0,1fr);gap:9px}.compact-kpis,#stockFlowPanel{grid-column:auto}.visual-card #tank,.chart-card .lab-plot svg{height:auto;max-height:210px}.dashboard-details .control-list{grid-template-columns:minmax(0,1fr)}.math-display{justify-content:flex-start}.math-display math{margin-inline:auto}}
+
+/* One-screen learning dashboard — local to this model. */
+.compact-dashboard{grid-template-columns:184px minmax(0,1fr);align-items:start;gap:10px}
+.dashboard-main{display:grid;gap:9px;min-width:0}
+.differential-dashboard .headline{padding:13px 4px 11px;gap:12px}
+.differential-dashboard .headline h1{font-size:clamp(23px,2.25vw,34px);margin-bottom:5px}
+.differential-dashboard .headline .eyebrow{margin-bottom:5px}
+.dashboard-toolbar{grid-template-columns:minmax(0,1fr);gap:0}
+.dashboard-toolbar>.compact-selection{display:grid;grid-template-columns:auto minmax(130px,210px) minmax(0,1fr);gap:5px 10px;align-items:center;padding:7px 12px}
+.compact-selection>.section-index{grid-column:1/-1}
+.compact-selection>label,.compact-selection>p{margin:0}
+.compact-selection>details{grid-column:1/-1;margin:0}
+.compact-selection select{padding:4px 7px}
+.simulation-sidebar{position:sticky;top:calc(var(--header-h) + 10px);max-height:calc(100dvh - var(--header-h) - 20px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;min-width:0;padding:11px 10px;align-self:start;z-index:5}
+.simulation-sidebar h2{font-size:15px;margin:3px 0 5px}
+.simulation-sidebar #time{display:block;font-size:23px;line-height:1.3;font-weight:720;color:var(--accent);font-variant-numeric:tabular-nums}
+.simulation-sidebar .lab-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.simulation-sidebar .lab-buttons button{width:100%;padding:7px 3px}
+.simulation-sidebar .speed-control{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;font-weight:650;color:var(--text-soft)}
+.simulation-sidebar .lab-inspect .time-top{display:block}
+.simulation-sidebar #inspectLabel{display:block;margin-top:2px;font-size:10px}
+.simulation-sidebar #returnLive,.simulation-sidebar #csv{width:100%;white-space:normal}
+.simulation-sidebar .sidebar-export{border-top:1px solid var(--border);margin-top:9px;padding-top:8px}
+.visual-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#stockFlowPanel{grid-column:auto}
+.visual-card .panel-head,.visual-heading{padding:8px 10px 3px}
+.visual-card h2{font-size:15px;margin:2px 0 0}
+.visual-card .section-index{font-size:9px}
+.visual-card .lab-inner{padding:0 5px}
+.visual-card #tank{height:clamp(116px,11.3vw,162px);max-height:none}
+.chart-card .lab-plot svg{height:clamp(147px,15vw,210px);max-height:none}
+.chart-card .chart-caption,.chart-card .secondary-heading{padding:3px 10px;min-height:23px}
+.chart-card .chart-key,.chart-card .lab-note{padding:4px 10px 6px}
+.visual-card .diagram-footer{padding:4px 9px;margin-top:auto}
+.stock-live-state{border:1px solid var(--border);border-radius:7px;background:var(--surface);margin:3px 8px 5px;padding:6px 7px}
+.stock-live-state>.section-index{font-size:8px;letter-spacing:.07em;margin-bottom:4px}
+.stock-live-state .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0}
+.stock-live-state .kpi{background:transparent;min-width:0;border:0;border-radius:0;padding:1px 5px;border-right:1px solid var(--border)}
+.stock-live-state .kpi:last-child{border-right:0}
+.stock-live-state .kpi span{font-size:8px;white-space:normal;line-height:1.1}
+.stock-live-state .kpi b{font-size:clamp(12px,1.15vw,17px);line-height:1.3;overflow-wrap:anywhere;color:var(--heading)}
+.stock-live-state .kpi small{font-size:8px;line-height:1.1;display:block}
+.stock-live-state .stock-metric b{color:var(--accent)}
+.stock-live-state[data-direction=inflow] .flow-metric b{color:var(--accent)}
+.stock-live-state[data-direction=outflow] .flow-metric b{color:var(--risk)}
+.dashboard-details{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;align-items:stretch}
+.dashboard-details .inspect-panel,.dashboard-details .panel-head{padding:9px 11px 5px}
+.dashboard-details h2{font-size:15px}
+.dashboard-details .inspect-title{margin-bottom:3px}
+.math-caption{font-size:8px;margin:5px 0 2px}
+.math-display{min-height:36px;padding:4px 7px;margin:3px 0;justify-content:flex-start}
+.math-display math{font-size:clamp(16px,1.45vw,20px);margin-inline:auto}
+#substitution math{font-size:clamp(14px,1.2vw,17px)}
+.math-display .math-units{font-size:9px;white-space:nowrap}
+.dashboard-details .inspector-foot{font-size:10px;line-height:1.35;margin-top:4px}
+.lab-mechanism{font-size:10px;line-height:1.4;padding:5px 8px;margin:5px 0 4px}
+.dashboard-details .panel-head p{font-size:10px;line-height:1.35}
+.dashboard-details .control-list{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px;padding:0 10px}
+.dashboard-details .control-item{padding:5px 2px 3px}
+.dashboard-details .control-label strong{font-size:11px}
+.dashboard-details .control-label small{font-size:9px}
+.dashboard-details .control-top output{font-size:11px;font-weight:650;color:var(--accent)}
+.dashboard-details .control-item input[type=range]{margin:7px 0 2px}
+.dashboard-details .scenario-actions{padding:5px 10px}
+.compact-events{margin:3px 10px 8px;font-size:10px}
+.compact-events .lab-events{max-height:90px}
+.differential-dashboard footer{padding:10px 4px 12px;margin-top:9px}
+@media(max-width:1149px) and (min-width:701px){.compact-dashboard{grid-template-columns:170px minmax(0,1fr)}.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#stockFlowPanel{grid-column:1/-1}.visual-card #tank{height:145px}.stock-live-state{max-width:450px;width:calc(100% - 16px);align-self:center}.dashboard-details{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.compact-dashboard,.visual-grid,.dashboard-details{grid-template-columns:minmax(0,1fr)}.simulation-sidebar{position:static;max-height:none;overflow:visible}.simulation-sidebar .lab-buttons{grid-template-columns:repeat(4,minmax(0,1fr))}.dashboard-toolbar>.compact-selection{grid-template-columns:1fr 1fr}.compact-selection>p{grid-column:1/-1}.visual-card #tank,.chart-card .lab-plot svg{height:auto;max-height:200px}.dashboard-details .control-list{grid-template-columns:minmax(0,1fr)}.stock-live-state .kpi b{font-size:17px}.math-display{overflow-x:auto}}
+/* Keep the primary workspace visible on typical laptop-height displays. */
+@media(min-width:1150px) and (max-height:820px){
+ .differential-dashboard{--header-h:58px}
+ .differential-dashboard .headline{padding:8px 4px 8px}
+ .differential-dashboard .headline h1{font-size:27px;margin-bottom:3px}
+ .differential-dashboard .headline .eyebrow{margin-bottom:3px}
+ .dashboard-toolbar>.compact-selection{padding:5px 10px;gap:3px 8px}
+ .visual-card #tank{height:125px}
+ .chart-card .lab-plot svg{height:165px}
+ .visual-card .panel-head,.visual-heading{padding-top:6px}
+ .stock-live-state{padding:4px 6px;margin-top:1px;margin-bottom:3px}
+ .dashboard-details .inspect-panel,.dashboard-details .panel-head{padding-top:6px}
+ .dashboard-details .inspect-title{margin-bottom:1px}
+ .dashboard-details .math-caption{margin:3px 0 1px}
+ .dashboard-details .math-display{padding:2px 6px;min-height:32px;margin:2px 0}
+ .dashboard-details .math-display math{font-size:18px}
+ .dashboard-details #substitution math{font-size:15px}
+ .lab-mechanism{padding:4px 6px;margin:3px 0 2px}
+}
+```
