@@ -52,7 +52,7 @@ const growthLinks=[
  ['g','F','+','M99 229 C58 201 58 145 99 116',63,134]
 ];
 const growthNodes=[['F',151,85,'Net Growth|Rate'],['X',419,85,'System|Level'],['A',419,260,'Resource|Adequacy'],['g',151,260,'Relative Net|Growth Rate']];
-const capacityLink=['K','A','+','M605 224 C580 190 465 190 419 229',470,202];
+const capacityLink=['K','A','+','M605 287 C580 329 487 329 452 289',480,326];
 const layouts={
  growth:{n:[['F',180,172,'Net Growth|Rate'],['X',500,172,'System|Level']],l:[
  ['F','X','+','M180 139 C198 11 482 11 500 139',513,109],
