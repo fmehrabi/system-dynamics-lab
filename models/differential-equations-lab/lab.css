@@ -411,3 +411,19 @@
  .chart-card .lab-plot svg{height:205px}
 }
 @media(prefers-reduced-motion:reduce){.simulation-running .cld-link-group .pilot-motion{animation:none;opacity:0}}
+
+/* Handout-style curved CLDs; retain the original light/dark theme. */
+#systemCld{overflow:hidden}
+#systemCld .cld-node-label{font-size:20px;font-weight:620;fill:var(--heading);letter-spacing:0}
+#systemCld .cld-link{stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+#systemCld .cld-sign{font-size:22px;font-weight:700;fill:var(--accent);paint-order:stroke;stroke:var(--page-bg);stroke-width:3px;stroke-linejoin:round}
+#systemCld .cld-loop-ring{fill:none;stroke:var(--heading);stroke-width:2.3;stroke-linecap:round}
+#systemCld .cld-loop text{font-size:20px;fill:var(--heading);font-weight:750}
+#systemCld .cld-delay path{stroke:var(--risk);stroke-width:3;stroke-linecap:round;fill:none}
+#systemCld .cld-link-group .pilot-motion{stroke:var(--page-bg);stroke-width:2.2;stroke-dasharray:2 12;opacity:0;animation:none}
+.simulation-running #systemCld .cld-link-group .pilot-motion{opacity:.98;animation:cld-travel .85s linear infinite}
+@keyframes cld-travel{from{stroke-dashoffset:0}to{stroke-dashoffset:-14}}
+@media(prefers-reduced-motion:reduce){.simulation-running #systemCld .cld-link-group .pilot-motion{animation:none;opacity:0}}
+.cld-condition{font-size:10px;line-height:1.25;color:var(--text-muted);margin:0 10px 3px}
+@media(min-width:1150px) and (max-height:820px){.cld-diagram{height:244px}.chart-card .lab-plot svg{height:164px}}
+@media(max-width:700px){#systemCld{min-height:0;height:auto;aspect-ratio:680/344}}

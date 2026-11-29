@@ -23,22 +23,31 @@ with sync_playwright() as p:
             page.locator('#mode').select_option(mode)
             assert page.locator('#systemSfd').count()==0
             assert page.locator('#stockFlowPanel').count()==0
-            assert page.locator('#systemCld .cld-link').count()>=3
+            assert page.locator('#systemCld .cld-link').count()>=2
             assert page.locator('#systemCld .cld-variable').count()>=2
             assert page.locator('#systemCld .cld-loop').count()>=1
             assert page.locator('#systemCld .cld-number').count()==0
             assert page.locator('#stockLiveState').is_visible()
-            boxes=page.locator('#systemCld .cld-variable rect').evaluate_all("els=>els.map(e=>{const b=e.getBBox();return {x:b.x,y:b.y,w:b.width,h:b.height}})")
-            for i,a in enumerate(boxes):
-                assert a['x']>=0 and a['y']>=0 and a['x']+a['w']<=760 and a['y']+a['h']<=460,(mode,a)
-                for b in boxes[i+1:]:
-                    overlap=a['x']<b['x']+b['w'] and a['x']+a['w']>b['x'] and a['y']<b['y']+b['h'] and a['y']+a['h']>b['y']
-                    assert not overlap,(mode,a,b)
-            markers=page.locator('#systemCld .cld-polarity circle, #systemCld .cld-delay rect, #systemCld .cld-loop circle').evaluate_all("els=>els.map(e=>{const b=e.getBBox();return {x:b.x,y:b.y,w:b.width,h:b.height}})")
-            for marker in markers:
-                for node in boxes:
-                    overlap=marker['x']<node['x']+node['w'] and marker['x']+marker['w']>node['x'] and marker['y']<node['y']+node['h'] and marker['y']+marker['h']>node['y']
-                    assert not overlap,(mode,marker,node)
+            geometry=page.locator('#systemCld').evaluate("""svg=>{
+                const boxes=[...svg.querySelectorAll('.cld-variable text')].map(e=>{const b=e.getBBox();return {x:b.x,y:b.y,w:b.width,h:b.height}});
+                const inside=(p,b,pad=0)=>p.x>b.x-pad&&p.x<b.x+b.w+pad&&p.y>b.y-pad&&p.y<b.y+b.h+pad;
+                const clashes=[];
+                for(let i=0;i<boxes.length;i++){
+                    const a=boxes[i];
+                    if(a.x<0||a.y<0||a.x+a.w>680||a.y+a.h>344)clashes.push(['bounds',a]);
+                    for(const b of boxes.slice(i+1))if(a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y)clashes.push(['labels',a,b]);
+                }
+                for(const path of svg.querySelectorAll('.cld-link')){
+                    const len=path.getTotalLength();
+                    for(let i=0;i<=100;i++){const pt=path.getPointAtLength(len*i/100);if(boxes.some(b=>inside(pt,b,1))){clashes.push(['path crosses label',path.parentNode.dataset.from,path.parentNode.dataset.to]);break;}}
+                }
+                return {clashes,edges:[...svg.querySelectorAll('.cld-link-group')].map(e=>e.dataset.from+'>'+e.dataset.to+':'+e.dataset.sign)}
+            }""")
+            assert not geometry['clashes'], (mode,geometry)
+            expected={'growth':2,'goal':4,'logistic':6,'oscillation':5,'growthOsc':6,'collapse':9}
+            assert len(geometry['edges'])==expected[mode], (mode,geometry)
+            assert page.locator('#systemCld .cld-variable rect').count()==0
+            assert page.locator('#systemCld .cld-delay').count()==({'oscillation':2,'growthOsc':2}.get(mode,0))
             assert page.locator('#equation math mfrac').count()>=1
             assert page.locator('#systemCld .cld-loop').count()>=1
             page.locator('#openGuide').click()
@@ -69,8 +78,10 @@ with sync_playwright() as p:
             assert page.locator('#rateChart .saved-curve').count()==2
             page.locator('#play').click()
             assert page.locator('body').evaluate('(e)=>e.classList.contains("simulation-running")')
+            assert page.locator('#systemCld .pilot-motion').first.evaluate('(e)=>getComputedStyle(e).animationName')=='cld-travel'
             page.wait_for_timeout(250)
             page.locator('#pause').click()
+            assert page.locator('#systemCld .pilot-motion').first.evaluate('(e)=>getComputedStyle(e).animationName')=='none'
             assert not page.locator('body').evaluate('(e)=>e.classList.contains("simulation-running")')
             assert not page.evaluate('document.documentElement.scrollWidth>window.innerWidth')
             page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
