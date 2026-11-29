@@ -83,3 +83,7 @@ Each time-series row should include time under `t` and stable, documented variab
 - Separate UI guardrails from source-equation constraints and document both.
 - Keep incomplete or unverified models at `status: "draft"`.
 - Change the global visual system only in `shared/style.css`; model-specific changes should not unintentionally affect other workspaces.
+
+## Related behavior entries
+
+A shared package may declare a `variants` array in its registry item. Each variant has a unique stable card ID, `mode`, title, description, path with a validated `?behavior=` parameter, thumbnail, tags and order. The library expands variants instead of showing their parent card; the parent remains the package identity for its manifest and engine. Dedicated URLs lock the requested behavior. Keep the unqualified package URL backward compatible.
