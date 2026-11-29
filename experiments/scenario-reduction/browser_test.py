@@ -1,9 +1,6 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path(__file__).parent
-html=(root/'index.html').read_text().replace('<link rel="stylesheet" href="../../shared/style.css">','<style>'+(root.parents[1]/'shared/style.css').read_text()+'</style>').replace('<link rel="stylesheet" href="lab.css">','<style>'+(root/'lab.css').read_text()+'</style>')
-for name in ['engine.js','app.js']:
-    html=html.replace(f'<script defer src="{name}"></script>','<script>'+(root/name).read_text()+'</script>') if False else html
 # Serve actual files to preserve defer semantics and CSS paths.
 import functools, threading
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
