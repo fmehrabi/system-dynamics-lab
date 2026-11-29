@@ -1,3 +1,10 @@
+# Replacement content: `models/differential-equations-lab/manifest.json`
+
+**Destination in the repository:** `models/differential-equations-lab/manifest.json`
+
+Copy the complete contents of the code block below into the existing file at that path. Keep the original filename and extension in GitHub; this `.md` file is only a convenient carrier.
+
+```json
 {
   "schemaVersion": 1,
   "id": "differential-equations-lab",
@@ -6,7 +13,7 @@
   "description": "Discover how rates of change generate dynamic behavior. Run five elementary systems in real time, inspect equations and intervene while the simulation runs.",
   "category": "Foundations of System Dynamics",
   "status": "draft",
-  "version": "0.3.0",
+  "version": "0.5.0",
   "order": 2,
   "page": "./models/differential-equations-lab/",
   "sourceFile": "source.md",
@@ -23,8 +30,9 @@
     "Live Simulation"
   ],
   "validation": {
-    "status": "draft-engine-checks",
+    "status": "browser-tested-educational-draft",
     "vensimComparison": false,
-    "notes": "Original educational equations; browser review pending. Not a Vensim transcription."
+    "notes": "Original educational equations; engine and Chromium browser tests passed locally. Instructional review remains pending. Not a Vensim transcription."
   }
 }
+```
