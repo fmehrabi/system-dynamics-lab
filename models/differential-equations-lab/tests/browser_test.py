@@ -24,8 +24,33 @@ with sync_playwright() as p:
             assert page.locator('#systemSfd .pilot-stock').count()>=1
             assert page.locator('#systemCld .pilot-causal').count()>=2
             assert page.locator('#equation math mfrac').count()>=1
+            assert page.locator('#systemCld .cld-loop').count()>=1
+            page.locator('#openGuide').click()
+            assert page.locator('#equationGuide').is_visible()
+            assert page.locator('#guideTerms .guide-term').count()>=5
+            page.locator('#closeGuide').click()
+            assert not page.locator('#equationGuide').is_visible()
             page.locator('#step').click()
             assert page.locator('#time').inner_text().startswith('0.05')
+            page.locator('#saveScenario').click()
+            assert page.locator('#stockChart .saved-curve').count()==1
+            assert page.locator('#rateChart .saved-curve').count()==1
+            baseline_x=page.locator('#stockChart .saved-curve').first.get_attribute('data-end-value')
+            baseline_f=page.locator('#rateChart .saved-curve').first.get_attribute('data-end-value')
+            page.locator('#newScenario').click()
+            assert page.locator('#stockChart .saved-curve').count()==1
+            page.locator('#p-rate').fill('0.35')
+            page.locator('#step').click()
+            page.locator('#saveScenario').click()
+            assert page.locator('#stockChart .saved-curve').count()==2
+            assert page.locator('#rateChart .saved-curve').count()==2
+            assert page.locator('#stockChart .saved-curve').first.get_attribute('data-end-value')==baseline_x
+            assert page.locator('#rateChart .saved-curve').first.get_attribute('data-end-value')==baseline_f
+            assert page.locator('#stockChart .saved-curve').first.get_attribute('data-end-time')=='0.05'
+            page.locator('#savedScenarios input').first.uncheck()
+            assert page.locator('#stockChart .saved-curve').count()==1
+            page.locator('#savedScenarios input').first.check()
+            assert page.locator('#rateChart .saved-curve').count()==2
             page.locator('#play').click()
             assert page.locator('body').evaluate('(e)=>e.classList.contains("simulation-running")')
             page.wait_for_timeout(250)
@@ -41,6 +66,11 @@ with sync_playwright() as p:
                     assert box['y']>=0 and box['y']+box['height']<=height, (mode,width,height,box)
             page.locator('#reset').click()
             assert page.locator('#time').inner_text().startswith('0.00')
+            assert page.locator('#stockChart .saved-curve').count()==2
+            page.locator('#savedScenarios .run-remove').first.click()
+            assert page.locator('#stockChart .saved-curve').count()==1
+            page.locator('#clearScenarios').click()
+            assert page.locator('#rateChart .saved-curve').count()==0
         page.locator('#mode').select_option('goal')
         page.locator('#step').click()
         x=page.locator('#xValue').inner_text()

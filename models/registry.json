@@ -27,7 +27,7 @@
       "description": "Explore six classic dynamic behavior patterns through animated causal-loop and stock-flow diagrams, live charts and differential equations.",
       "category": "Foundations of System Dynamics",
       "status": "draft",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "path": "./models/differential-equations-lab/",
       "manifest": "./models/differential-equations-lab/manifest.json",
       "thumbnail": "./models/differential-equations-lab/preview.svg",

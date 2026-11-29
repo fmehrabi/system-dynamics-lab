@@ -6,7 +6,7 @@
   "description": "Explore six classic dynamic behavior patterns through animated causal-loop and stock-flow diagrams, live charts and differential equations.",
   "category": "Foundations of System Dynamics",
   "status": "draft",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "order": 2,
   "page": "./models/differential-equations-lab/",
   "sourceFile": "source.md",
@@ -25,6 +25,6 @@
   "validation": {
     "status": "draft-six-behaviors",
     "vensimComparison": false,
-    "notes": "Original educational models inspired by qualitative diagrams; not a Vensim transcription. Default trajectories and parameter-corner checks passed; instructional review remains pending."
+    "notes": "Six educational models; scenario overlays and equation guide added. Instructional review remains pending."
   }
 }
