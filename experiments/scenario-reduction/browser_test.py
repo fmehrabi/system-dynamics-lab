@@ -17,6 +17,8 @@ try:
             assert page.get_by_text('Initialize centroids',exact=True).is_visible()
             page.locator('#step').click()
             assert page.get_by_text('Assign nearest centroid',exact=True).is_visible()
+            page.locator('#step').click()
+            assert page.locator('.centroid animateTransform').count()==3
             page.locator('#play').click()
             page.wait_for_timeout(1000)
             page.locator('#pause').click()
@@ -25,7 +27,7 @@ try:
             page.locator('#protect').uncheck()
             page.locator('[data-tab=sensitivity]').click()
             page.locator('#sens').select_option('morris')
-            assert page.get_by_text('Morris elementary effects',exact=True).is_visible()
+            assert page.get_by_role('heading',name='Morris elementary effects',exact=True).is_visible()
             page.locator('[data-tab=pca]').click()
             assert page.get_by_text('Eigenvalues and loadings',exact=True).is_visible()
             page.locator('[data-tab=pipeline]').click()
