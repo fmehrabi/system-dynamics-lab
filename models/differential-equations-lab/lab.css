@@ -77,7 +77,7 @@
 .simulation-sidebar #returnLive,.simulation-sidebar #csv{width:100%;white-space:normal}
 .simulation-sidebar .sidebar-export{border-top:1px solid var(--border);margin-top:9px;padding-top:8px}
 .visual-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-#stockFlowPanel{grid-column:auto}
+
 .visual-card .panel-head,.visual-heading{padding:8px 10px 3px}
 .visual-card h2{font-size:15px;margin:2px 0 0}
 .visual-card .section-index{font-size:9px}
@@ -120,7 +120,7 @@
 .compact-events{margin:3px 10px 8px;font-size:10px}
 .compact-events .lab-events{max-height:90px}
 .differential-dashboard footer{padding:10px 4px 12px;margin-top:9px}
-@media(max-width:1149px) and (min-width:701px){.compact-dashboard{grid-template-columns:170px minmax(0,1fr)}.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#stockFlowPanel{grid-column:1/-1}.visual-card #tank{height:145px}.stock-live-state{max-width:450px;width:calc(100% - 16px);align-self:center}.dashboard-details{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1149px) and (min-width:701px){.compact-dashboard{grid-template-columns:170px minmax(0,1fr)}.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-card #tank{height:145px}.stock-live-state{max-width:450px;width:calc(100% - 16px);align-self:center}.dashboard-details{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.compact-dashboard,.visual-grid,.dashboard-details{grid-template-columns:minmax(0,1fr)}.simulation-sidebar{position:static;max-height:none;overflow:visible}.simulation-sidebar .lab-buttons{grid-template-columns:repeat(4,minmax(0,1fr))}.dashboard-toolbar>.compact-selection{grid-template-columns:1fr 1fr}.compact-selection>p{grid-column:1/-1}.visual-card #tank,.chart-card .lab-plot svg{height:auto;max-height:200px}.dashboard-details .control-list{grid-template-columns:minmax(0,1fr)}.stock-live-state .kpi b{font-size:17px}.math-display{overflow-x:auto}}
 /* Keep the primary workspace visible on typical laptop-height displays. */
 @media(min-width:1150px) and (max-height:820px){
@@ -157,7 +157,7 @@
 .pilot-sidebar .scenario-actions{padding:5px 10px}
 .pilot-sidebar #restoreDefaults{width:100%;white-space:normal}
 .visual-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
-#stockFlowPanel{grid-column:auto}
+
 .visual-card .panel-head,.visual-heading{padding:7px 10px 3px}
 .visual-card .lab-inner{padding:0 6px}
 .visual-card .pilot-diagram{display:block;width:100%;height:clamp(125px,11vw,158px);max-height:none}
