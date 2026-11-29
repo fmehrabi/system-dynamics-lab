@@ -21,8 +21,24 @@ with sync_playwright() as p:
         assert page.locator('header.topnav').evaluate('(e)=>getComputedStyle(e).position')=='static'
         for mode in ['growth','goal','logistic','oscillation','growthOsc','collapse']:
             page.locator('#mode').select_option(mode)
-            assert page.locator('#systemSfd .pilot-stock').count()>=1
-            assert page.locator('#systemCld .pilot-causal').count()>=2
+            assert page.locator('#systemSfd').count()==0
+            assert page.locator('#stockFlowPanel').count()==0
+            assert page.locator('#systemCld .cld-link').count()>=3
+            assert page.locator('#systemCld .cld-variable').count()>=2
+            assert page.locator('#systemCld .cld-loop').count()>=1
+            assert page.locator('#systemCld .cld-number').count()==0
+            assert page.locator('#stockLiveState').is_visible()
+            boxes=page.locator('#systemCld .cld-variable rect').evaluate_all("els=>els.map(e=>{const b=e.getBBox();return {x:b.x,y:b.y,w:b.width,h:b.height}})")
+            for i,a in enumerate(boxes):
+                assert a['x']>=0 and a['y']>=0 and a['x']+a['w']<=760 and a['y']+a['h']<=460,(mode,a)
+                for b in boxes[i+1:]:
+                    overlap=a['x']<b['x']+b['w'] and a['x']+a['w']>b['x'] and a['y']<b['y']+b['h'] and a['y']+a['h']>b['y']
+                    assert not overlap,(mode,a,b)
+            markers=page.locator('#systemCld .cld-polarity circle, #systemCld .cld-delay rect, #systemCld .cld-loop circle').evaluate_all("els=>els.map(e=>{const b=e.getBBox();return {x:b.x,y:b.y,w:b.width,h:b.height}})")
+            for marker in markers:
+                for node in boxes:
+                    overlap=marker['x']<node['x']+node['w'] and marker['x']+marker['w']>node['x'] and marker['y']<node['y']+node['h'] and marker['y']+marker['h']>node['y']
+                    assert not overlap,(mode,marker,node)
             assert page.locator('#equation math mfrac').count()>=1
             assert page.locator('#systemCld .cld-loop').count()>=1
             page.locator('#openGuide').click()
@@ -59,10 +75,11 @@ with sync_playwright() as p:
             assert not page.evaluate('document.documentElement.scrollWidth>window.innerWidth')
             page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
             if width>=1366:
-                s,c,e,b,d=[page.locator('#'+i).bounding_box() for i in ['stockFlowPanel','cldPanel','equationPanel','stockPanel','ratePanel']]
-                assert s['x']<c['x']<e['x'] and abs(s['y']-e['y'])<3
+                c,e,b,d=[page.locator('#'+i).bounding_box() for i in ['cldPanel','equationPanel','stockPanel','ratePanel']]
+                assert c['x']<e['x'] and abs(c['y']-e['y'])<3
                 assert b['x']<d['x'] and abs(b['y']-d['y'])<3
-                for box in [s,c,e,b,d]:
+                assert b['y']>c['y']
+                for box in [c,e,b,d]:
                     assert box['y']>=0 and box['y']+box['height']<=height, (mode,width,height,box)
             page.locator('#reset').click()
             assert page.locator('#time').inner_text().startswith('0.00')
@@ -87,4 +104,4 @@ with sync_playwright() as p:
         assert not errors,errors
         page.close()
     browser.close()
-print('PASS: six live CLDs/SFDs, controls, layout, history, theme and animation.')
+print('PASS: six CLD-only behaviors, no SFD markup, scenario comparison, equations, layout, history, theme and animation.')

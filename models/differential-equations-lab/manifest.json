@@ -3,10 +3,10 @@
   "id": "differential-equations-lab",
   "title": "Differential Equations in Action",
   "shortTitle": "Differential Equations",
-  "description": "Explore six classic dynamic behavior patterns through animated causal-loop and stock-flow diagrams, live charts and differential equations.",
+  "description": "Explore six classic dynamic behavior patterns through clear causal loop diagrams, live charts and differential equations.",
   "category": "Foundations of System Dynamics",
   "status": "draft",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "order": 2,
   "page": "./models/differential-equations-lab/",
   "sourceFile": "source.md",
@@ -18,13 +18,13 @@
   },
   "tags": [
     "Differential Equations",
-    "Stock and Flow",
+    "Causal Loop Diagrams",
     "Feedback",
     "Live Simulation"
   ],
   "validation": {
     "status": "draft-six-behaviors",
     "vensimComparison": false,
-    "notes": "Six educational models; scenario overlays and equation guide added. Instructional review remains pending."
+    "notes": "Six educational models; SFD panels and renderers removed to prioritize readable CLDs, equations and comparison charts. Structural CLDs are illustrative; instructional review remains pending."
   }
 }
