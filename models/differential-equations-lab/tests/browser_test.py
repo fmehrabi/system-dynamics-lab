@@ -15,6 +15,14 @@ with sync_playwright() as p:
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.set_content(html)
         assert page.locator('#xValue').inner_text()=='20.00'
+        assert page.locator('#growthSfd').is_visible()
+        assert page.locator('#growthCld').is_visible()
+        assert page.locator('#simulationSidebar #parameters').count()==1
+        page.locator('#play').click()
+        assert page.locator('body').evaluate('(e)=>e.classList.contains("simulation-running")')
+        page.locator('#pause').click()
+        assert not page.locator('body').evaluate('(e)=>e.classList.contains("simulation-running")')
+        page.locator('#mode').select_option('goal')
         assert page.locator('#stockFlowPanel #stockLiveState #xValue').count()==1
         assert page.locator('#stockFlowPanel #stockLiveState #fValue').count()==1
         assert page.locator('#nextEquation, #challenges, #experiments, #pin').count()==0
@@ -26,10 +34,14 @@ with sync_playwright() as p:
             sidebar=page.locator('#simulationSidebar')
             assert sidebar.bounding_box()['x']<panels[0]['x']
             assert sidebar.evaluate('(e)=>getComputedStyle(e).position')=='sticky'
-            assert max(b['y'] for b in panels)-min(b['y'] for b in panels)<3
-            assert panels[0]['x']<panels[1]['x']<panels[2]['x']
+            cld=page.locator('#cldPanel').bounding_box()
+            assert abs(panels[0]['y']-cld['y'])<3
+            assert abs(panels[1]['y']-panels[2]['y'])<3
+            assert panels[0]['x']<cld['x'] and panels[1]['x']<panels[2]['x']
+            for box in [*panels, cld]:
+                assert box['y']>=0 and box['y']+box['height']<=height, (width, height, box)
             details=page.locator('.dashboard-details').bounding_box()
-            assert details['y']+details['height']<=height
+            assert details['y']+details['height']<=height, (width, height, details, panels, cld)
             page.evaluate('document.documentElement.style.scrollBehavior="auto"; document.querySelector(".dashboard-main").style.minHeight="1800px"; window.scrollTo(0,350)')
             page.wait_for_timeout(100)
             assert 55<sidebar.bounding_box()['y']<90
