@@ -43,66 +43,94 @@ const derivative=()=>frac(group(mi('d'),mi('X')),group(mi('d'),mi('t')));
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 /* Each loop is intentionally routed clockwise or counterclockwise, with
    arrowheads at the receiving variable. CLD labels are not stock boxes. */
+const defs=id=>'<defs><marker id="'+id+'-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker></defs>';
 const layouts={
- growth:{n:[['X',390,145,'System Level'],['F',130,145,'Net Growth Rate']],l:[
- ['X','F','+','M390 121 C390 10 130 10 130 121',155,72],
- ['F','X','+','M130 169 C130 280 390 280 390 169',365,223]],loops:[['R',260,145]]},
- goal:{n:[['X',120,75,'System Level'],['gap',385,75,'Gap'],['F',260,244,'Corrective Action'],['G',400,170,'Goal']],l:[
- ['X','gap','−','M192 67 C250 13 310 13 385 50',349,35],
- ['gap','F','+','M355 99 C300 125 283 170 280 220',296,195],
- ['F','X','+','M188 239 C70 222 48 130 105 99',64,133],
- ['G','gap','+','M417 146 Q435 111 420 99',442,118]],loops:[['B',248,145]]},
- logistic:{n:[['X',120,91,'System Level'],['F',400,91,'Net Growth Rate'],['A',260,234,'Resource Adequacy'],['K',430,234,'Carrying Capacity']],l:[
- ['X','F','±','M120 67 C120 2 400 2 400 67',365,27],
- ['F','X','+','M400 115 C400 160 120 160 120 115',151,144],
- ['X','A','−','M102 115 C61 182 112 232 181 234',150,219],
- ['A','F','+','M300 210 C331 187 392 170 417 115',398,164],
- ['K','A','+','M430 258 C430 284 260 284 260 258',291,282]],loops:[['R*',260,91],['B',260,175]]},
- oscillation:{n:[['X',105,55,'System Level'],['P',370,55,'Perceived Level'],['gap',405,158,'Gap'],['F',205,242,'Corrective Action'],['G',110,159,'Goal']],l:[
- ['X','P','+','M105 31 C140 0 320 0 370 31',335,17,true],
- ['P','gap','−','M405 79 Q478 110 430 134',470,108],
- ['gap','F','+','M405 182 C390 235 330 242 283 242',318,224,true],
- ['F','X','+','M127 242 C18 233 14 104 70 79',34,113],
- ['G','gap','+','M188 159 H327',307,148]],loops:[['B',260,102]]},
- growthOsc:{n:[['X',120,91,'System Level'],['F',400,91,'Net Growth Rate'],['A',260,234,'Resource Adequacy'],['K',430,234,'Carrying Capacity']],l:[
- ['X','F','±','M120 67 C120 2 400 2 400 67',365,27],
- ['F','X','+','M400 115 C400 160 120 160 120 115',151,144],
- ['X','A','−','M102 115 C61 182 112 232 181 234',150,219,true],
- ['A','F','+','M300 210 C331 187 392 170 417 115',398,164],
- ['K','A','+','M430 258 C430 284 260 284 260 258',291,282,true]],loops:[['R*',260,91],['B',260,175]]},
- collapse:{n:[['X',125,61,'System Level'],['F',390,61,'Net Growth Rate'],['D',86,169,'Capacity Erosion'],['K',170,254,'Carrying Capacity'],['A',415,214,'Resource Adequacy']],l:[
- ['X','F','±','M125 37 C165 1 350 1 390 37',352,19],
- ['F','X','+','M390 85 C350 132 165 132 125 85',160,115],
- ['X','D','+','M76 85 Q21 115 65 145',35,128],
- ['D','K','−','M86 193 Q64 254 92 254',65,232],
- ['K','A','+','M248 254 Q350 275 395 238',365,265],
- ['X','A','−','M155 85 Q228 145 337 203',306,174],
- ['A','F','+','M450 190 Q513 125 421 85',485,132],
- ['K','D','+','M164 230 Q195 202 145 193',190,209]],loops:[['R*',260,60],['B₁',300,145],['B₂',255,211],['B₃',109,219]]}
-};
-const defs=id=>'<defs><marker id="'+id+'-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--accent)"/></marker><marker id="'+id+'-dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted-ink)"/></marker></defs>';
-function node(k,x,y,label,type='',w=150,h=42){return '<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="7" class="pilot-'+(type||'node')+'"/><text x="'+x+'" y="'+(y-4)+'" text-anchor="middle" class="pilot-label">'+esc(label)+'</text><text x="'+x+'" y="'+(y+13)+'" text-anchor="middle" class="pilot-value" data-value="'+k+'"/>';}
-function edge(d,kind,id,sign='',sx=0,sy=0,delay=false,key=''){const cls=kind==='flow'?'pilot-pipe':kind==='causal'?'pilot-causal':'pilot-dependency',motion=kind==='flow'?'flow-motion':kind==='causal'?'causal-motion':'dependency-motion';return '<g'+(key?' data-flow="'+key+'"':'')+'><path d="'+d+'" class="'+cls+'" marker-end="url(#'+id+'-'+(kind==='dependency'?'dep':'arr')+')"/><path d="'+d+'" class="pilot-motion '+motion+'"/>'+(sign?'<text x="'+sx+'" y="'+sy+'" class="pilot-polarity" text-anchor="middle">'+sign+(delay?' Ⅱ':'')+'</text>':'')+'</g>';}
-function cld(mode){const l=layouts[mode];let s=defs('cld');for(const [from,to,sign,d,sx,sy,delay] of l.l){s+=edge(d,'causal','cld',sign,sx,sy,delay);}
-for(const [k,x,y,label] of l.n){s+='<g class="cld-variable"><rect x="'+(x-78)+'" y="'+(y-24)+'" width="156" height="48" rx="12" class="cld-label-bg"/><text x="'+x+'" y="'+(y-3)+'" text-anchor="middle" class="cld-name">'+esc(label)+'</text><text x="'+x+'" y="'+(y+14)+'" text-anchor="middle" class="cld-number" data-value="'+k+'"/></g>';}
-for(const [label,x,y] of l.loops)s+='<g class="cld-loop"><path d="M'+(x+13)+' '+(y-12)+' A18 18 0 1 1 '+(x+17)+' '+(y+5)+'" class="cld-loop-ring"/><path d="M'+(x+17)+' '+(y+5)+' l-6 4 1 -8z" class="cld-loop-tip"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" class="cld-loop-letter">'+label+'</text></g>';return s;}
-function cloud(x,y){return '<path class="pilot-cloud" d="M'+(x-14)+' '+(y+6)+' q-8 -7 0 -13 q3 -10 12 -6 q8 -8 15 2 q12 -1 10 11 q0 6 -6 6z"/>';}
-function pipe(k,y,label,rateLabel){return cloud(25,y)+'<path d="M45 '+y+' H342" class="pilot-pipe-base"/>'+edge('M45 '+y+' H342','flow','sfd','',0,0,false,k+'In')+edge('M342 '+y+' H45','flow','sfd','',0,0,false,k+'Out')+'<circle cx="210" cy="'+y+'" r="9" class="pilot-valve"/><path d="M205 '+(y-5)+'l10 10m0 -10l-10 10" stroke="var(--accent)" stroke-width="1.4"/><text x="210" y="'+(y+23)+'" class="pilot-label" text-anchor="middle">'+esc(rateLabel)+'</text><text x="210" y="'+(y+37)+'" class="pilot-value" text-anchor="middle" data-value="d'+k+'"/>'+node(k,420,y,label,'stock',150,42);}
-function dep(d){return edge(d,'dependency','sfd');}
-function sfd(mode){let s=defs('sfd');switch(mode){
-case 'growth':return s+pipe('X',145,'System Level','Net Growth Rate')+dep('M210 64V133')+dep('M420 122 Q420 71 220 133')+node('r',210,42,'Growth Rate Multiplier','parameter',190);
-case 'goal':return s+pipe('X',145,'System Level','Corrective Action')+dep('M420 122 Q420 40 260 52')+dep('M114 52H183')+dep('M260 74 Q260 113 215 134')+dep('M110 238 Q110 170 200 145')+node('G',75,52,'Goal','parameter',100)+node('gap',260,52,'Gap','',150)+node('r',110,238,'Adjustment Rate','parameter',155);
-case 'logistic':return s+pipe('X',145,'System Level','Net Growth Rate')+dep('M420 167 Q420 245 220 156')+dep('M420 122 Q420 52 335 52')+dep('M135 52H185')+dep('M260 74V111 Q260 130 220 139')+dep('M110 238 Q110 175 200 145')+node('K',85,52,'Carrying Capacity','parameter',135)+node('A',260,52,'Resource Adequacy','',150)+node('r',110,238,'Growth Multiplier','parameter',155);
-case 'oscillation':return s+pipe('X',46,'System Level','Corrective Action')+pipe('P',137,'Perceived Level','Perception Change')+pipe('F',228,'Corrective Action','Action Change')+dep('M345 137 Q280 113 220 127')+dep('M345 228 Q280 204 220 218')+node('r',78,263,'Correction Strength','parameter',135,34)+dep('M145 263 Q165 228 201 228')+dep('M420 68 Q410 110 220 126')+dep('M420 159 Q410 203 220 217')+dep('M420 207 Q510 94 220 34')+node('G',78,91,'Goal','parameter',125,30)+node('tau',78,182,'Delay','parameter',125,30)+dep('M140 91 Q160 100 204 218')+dep('M140 182 Q150 140 200 137')+dep('M140 182 Q150 210 200 228');
-case 'growthOsc':return s+pipe('X',61,'System Level','Net Growth Rate')+pipe('A',196,'Resource Adequacy','Adequacy Change')+dep('M345 61 Q280 35 220 51')+dep('M345 196 Q280 170 220 186')+dep('M420 83 Q400 140 220 185')+dep('M420 175 Q500 105 220 49')+node('K',85,126,'Carrying Capacity','parameter',145)+node('r',268,126,'Growth Multiplier','parameter',145)+node('tau',85,260,'Perception Delay','parameter',145)+dep('M85 148 Q85 185 200 196')+dep('M268 104 Q268 77 220 63')+dep('M85 238 Q85 210 200 196');
-case 'collapse':return s+pipe('X',61,'System Level','Net Growth Rate')+pipe('K',196,'Carrying Capacity','Capacity Change')+dep('M345 61 Q280 35 220 51')+node('K0',420,260,'Initial Capacity','parameter',145,34)+dep('M347 260 Q270 258 220 207')+node('A',420,126,'Resource Adequacy','',150)+node('r',82,126,'Growth Multiplier','parameter',145)+node('q',85,260,'Erosion Rate','parameter',145)+dep('M420 83V104')+dep('M420 175V148')+dep('M345 126 Q260 126 220 69')+dep('M82 104 Q100 61 200 61')+dep('M420 83 Q320 149 220 185')+dep('M345 196 Q290 160 220 185')+dep('M85 238 Q85 196 200 196');
-}}
-let drawn=null;
-function renderDiagrams(p,r){if(drawn!==p.mode){drawn=p.mode;const diagram=$("systemSfd");diagram.innerHTML=sfd(p.mode);const first=diagram.querySelector('defs').nextSibling;for(const g of Array.from(diagram.querySelectorAll('g')).filter(g=>g.querySelector('.pilot-dependency')))diagram.insertBefore(g,first);$("systemCld").innerHTML=cld(p.mode);}
-const v={...r,F:p.mode==='oscillation'?r.F:r.flow,G:p.target,K0:p.target,K:p.mode==='collapse'?r.K:p.target,A:p.mode==='growthOsc'?r.A:1-r.X/(p.mode==='collapse'?r.K:p.target),D:-r.dK,gap:p.target-(p.mode==='oscillation'?r.P:r.X),r:p.rate,tau:p.delay,q:p.erosion};
-for(const el of document.querySelectorAll('[data-value]'))el.textContent=fmt(v[el.dataset.value]);
-for(const el of document.querySelectorAll('[data-flow]')){const k=el.dataset.flow, val=r['d'+k[0]];el.classList.toggle('inactive-flow',k.endsWith('In')?val<=1e-9:val>=-1e-9);}
+growth:{
+ nodes:[['X',145,220,'System Level',180],['F',615,220,'Net Growth Rate',190],['r',380,65,'Growth Rate Multiplier (r)',220]],
+ links:[
+ ['X','F','+','M235 201 C300 95 460 95 525 201',380,132],
+ ['F','X','+','M525 239 C460 345 300 345 235 239',380,310],
+ ['r','F','+','M490 65 C550 70 590 120 595 190',545,110]
+ ],loops:[['R',380,220]]
+},
+goal:{
+ nodes:[['X',145,180,'System Level',180],['gap',615,180,'Gap',150],['G',380,60,'Goal (G)',170],['F',380,360,'Corrective Action',190]],
+ links:[
+ ['X','gap','−','M235 162 C300 72 460 72 525 162',380,105],
+ ['G','gap','+','M465 60 C545 60 590 100 595 152',545,85],
+ ['gap','F','+','M595 208 C575 285 510 330 475 342',535,290],
+ ['F','X','+','M285 342 C225 330 165 285 145 208',220,290]
+ ],loops:[['B',380,215]]
+},
+logistic:{
+ nodes:[['X',145,190,'System Level',180],['F',615,190,'Net Growth Rate',190],['A',380,360,'Resource Adequacy',190],['K',380,65,'Carrying Capacity (K)',200],['r',620,65,'Growth Rate (r)',170]],
+ links:[
+ ['X','F','+','M235 170 C300 75 460 75 525 170',380,110],
+ ['F','X','+','M525 210 C470 295 290 295 235 210',380,280],
+ ['X','A','−','M190 215 C230 280 290 320 340 338',260,295],
+ ['A','F','+','M420 338 C480 320 535 280 570 215',500,295],
+ ['K','A','+','M285 65 C40 65 40 355 285 355',65,210],
+ ['r','F','+','M620 92 V162',645,125]
+ ],loops:[['R',380,185],['B',380,280]]
+},
+oscillation:{
+ nodes:[['X',145,220,'System Level',180],['P',380,65,'Perceived Level',180],['gap',615,220,'Perceived Gap',180],['G',615,65,'Goal (G)',160],['F',380,380,'Corrective Action',190]],
+ links:[
+ ['X','P','+','M235 200 C270 105 320 70 340 65',275,125,[315,95]],
+ ['P','gap','−','M470 65 C550 70 590 130 585 192',535,105],
+ ['G','gap','+','M615 97 V192',645,145],
+ ['gap','F','+','M585 248 C555 320 485 365 430 375',520,315,[475,355]],
+ ['F','X','+','M330 375 C245 365 185 315 165 248',240,315]
+ ],loops:[['B',380,220]]
+},
+growthOsc:{
+ nodes:[['X',145,190,'System Level',180],['F',615,190,'Net Growth Rate',190],['A',380,360,'Resource Adequacy',190],['K',380,65,'Carrying Capacity (K)',200],['r',620,65,'Growth Rate (r)',170]],
+ links:[
+ ['X','F','+','M235 170 C300 75 460 75 525 170',380,110],
+ ['F','X','+','M525 210 C470 295 290 295 235 210',380,280],
+ ['X','A','−','M190 215 C230 280 290 320 340 338',260,295,[300,315]],
+ ['A','F','+','M420 338 C480 320 535 280 570 215',500,295],
+ ['K','A','+','M285 65 C40 65 40 355 285 355',65,210],
+ ['r','F','+','M620 92 V162',645,125]
+ ],loops:[['R',380,185],['B',380,280]]
+},
+collapse:{
+ nodes:[['X',145,150,'System Level',180],['F',615,150,'Net Growth Rate',190],['A',380,270,'Resource Adequacy',190],['D',145,370,'Capacity Erosion',190],['K',615,370,'Carrying Capacity',190]],
+ links:[
+ ['X','F','+','M235 130 C300 45 460 45 525 130',380,75],
+ ['F','X','+','M525 170 C460 235 300 235 235 170',380,215],
+ ['X','A','−','M205 175 C245 215 295 245 340 260',270,225],
+ ['A','F','+','M420 260 C470 245 520 215 555 175',500,225],
+ ['X','D','+','M145 178 V342',170,255],
+ ['D','K','−','M235 370 C320 445 440 445 525 370',380,430],
+ ['K','A','+','M525 350 C500 320 485 300 470 285',500,325],
+ ['K','D','+','M525 350 C450 300 310 300 235 350',380,315]
+ ],loops:[['R',380,145],['B₁',380,215],['B₂',260,395],['B₃',500,395]]
 }
+};
+function cldNode(n){
+ const [id,x,y,label,w=180]=n,lines=label.split('|'),h=lines.length>1?58:50;
+ const startY=y-((lines.length-1)*8)+5;
+ return '<g class="cld-variable" data-node="'+id+'"><rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="13" class="cld-node-bg"/><text x="'+x+'" y="'+startY+'" text-anchor="middle" class="cld-node-label">'+lines.map((line,i)=>'<tspan x="'+x+'" dy="'+(i===0?0:16)+'">'+esc(line)+'</tspan>').join('')+'</text></g>';
+}
+function cldLink(link){
+ const [from,to,sign,d,sx,sy,delay]=link;
+ return '<g class="cld-link-group"><path d="'+d+'" class="cld-link" marker-end="url(#cld-arrow)"><title>'+esc(from)+' influences '+esc(to)+' ('+sign+')</title></path><path d="'+d+'" class="pilot-motion causal-motion"/><g class="cld-polarity" transform="translate('+sx+' '+sy+')"><circle r="11"/><text y="5" text-anchor="middle">'+sign+'</text></g>'+(delay?'<g class="cld-delay" transform="translate('+delay[0]+' '+delay[1]+')"><rect x="-12" y="-10" width="24" height="20" rx="7"/><text y="5" text-anchor="middle">Ⅱ</text></g>':'')+'</g>';
+}
+function cldLoop(loop){
+ const [label,x,y]=loop;
+ return '<g class="cld-loop" transform="translate('+x+' '+y+')"><circle r="20"/><text y="5" text-anchor="middle">'+label+'</text></g>';
+}
+function cld(mode){
+ const l=layouts[mode];let s=defs('cld');
+ for(const link of l.links)s+=cldLink(link);
+ for(const node of l.nodes)s+=cldNode(node);
+ for(const loop of l.loops)s+=cldLoop(loop);
+ return s;
+}
+let drawn=null;
+function renderCld(p){if(drawn!==p.mode){drawn=p.mode;$("systemCld").innerHTML=cld(p.mode);$("systemCld").setAttribute("data-mode",p.mode);}}
+
 function renderMath(p,s){
  const X=mi('X'),r=mi('r'),G=mi('G'),K=mi('K'),A=mi('A'),P=mi('P'),F=mi('F'),tau=mi('τ'),alpha=mi('α'),q=mi('q'),K0='<msub>'+K+'<mn>0</mn></msub>',one='<mn>1</mn>',times=mo('×'),minus=mo('−'),eq=mo('='),num=mn;
  const d=v=>frac(group(mi('d'),v),group(mi('d'),mi('t'))),lines=[],values=[];
@@ -131,7 +159,7 @@ function renderGuide(){updateGuideLive();const g=guides[p.mode];$('guideTitle').
 function render(){const r=inspection===null?rows.at(-1):rows[inspection],x=r.X,f=r.flow, liveP=p;const pView={...liveP,rate:r.rate,target:r.target,delay:r.delay,erosion:r.erosion};
 const n=fmt;renderMath(pView,r);if($("equationGuide").open)updateGuideLive();
 $("xValue").textContent=n(x);$("fValue").textContent=(f>0?"+":"")+n(f);$("stockLiveState").dataset.direction=f>0?"inflow":f<0?"outflow":"steady";$("aValue").textContent=(r.accumulated>0?"+":"")+n(r.accumulated);$("time").textContent=r.t.toFixed(2)+" / "+E.FINAL;$("progress").value=rows.at(-1).t;$("inspectTime").max=rows.length-1;$("inspectTime").value=inspection===null?rows.length-1:inspection;$("inspectLabel").textContent=inspection===null?"LIVE · Latest state":"HISTORY · Read-only state";$("areaNote").textContent="Net change: "+n(r.accumulated)+" units";
-$("events").replaceChildren(...(events.length?events.map(e=>{const li=document.createElement("li");li.textContent="t="+n(e.t)+": "+e.k+" "+n(e.old)+" → "+n(e.v);return li}):[Object.assign(document.createElement("li"),{textContent:"No interventions yet."})]));renderDiagrams(pView,r);plot("stockChart","X");plot("rateChart","flow");buttons();}
+$("events").replaceChildren(...(events.length?events.map(e=>{const li=document.createElement("li");li.textContent="t="+n(e.t)+": "+e.k+" "+n(e.old)+" → "+n(e.v);return li}):[Object.assign(document.createElement("li"),{textContent:"No interventions yet."})]));renderCld(pView);plot("stockChart","X");plot("rateChart","flow");buttons();}
 try{document.documentElement.dataset.theme=localStorage.getItem("sdexplorer-theme")==="dark"?"dark":"light"}catch{}
 $("themeToggle").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("sdexplorer-theme",t)}catch{}};
 $("mode").innerHTML=Object.entries(E.MODES).map(([k,v])=>'<option value="'+k+'">'+v.label+'</option>').join("");$("mode").value=p.mode;$("mode").onchange=()=>{p=E.defaults($("mode").value);$("scenarioStatus").textContent="";controls();renderScenarios();reset();};
