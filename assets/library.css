@@ -6,3 +6,103 @@ html[data-theme=dark]{--bg:#111416;--surface:#181c1f;--surface2:#20272b;--text:#
 
 /* Align card action rows across varied descriptions. Existing visual theme retained. */
 .model-card{display:flex;flex-direction:column;min-width:0}.model-content{display:flex;flex-direction:column;flex:1}.model-content .tags{margin-top:auto;padding-top:14px}.model-image{flex:none}.model-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Library-only category palette. Preserve thumbnail colors and the shared model workspaces. */
+.model-card{
+  --category-bg:var(--surface2);
+  --category-border:var(--border);
+  --category-ink:var(--accent);
+  --category-hover:var(--accent);
+  background:var(--bg);
+  border-color:var(--category-border);
+  border-top:3px solid var(--category-border);
+}
+.model-card[data-category="foundations"]{
+  --category-bg:#E3F2F7;
+  --category-border:#A5D2E3;
+  --category-ink:#28667D;
+  --category-hover:#28667D;
+}
+.model-card[data-category="archetypes"]{
+  --category-bg:#FCEBDD;
+  --category-border:#EBC29E;
+  --category-ink:#955E2D;
+  --category-hover:#955E2D;
+}
+.model-card[data-category="market"]{
+  --category-bg:#EEE8F8;
+  --category-border:#CBBCE7;
+  --category-ink:#70549C;
+  --category-hover:#70549C;
+}
+html[data-theme="dark"] .model-card[data-category="foundations"]{
+  --category-bg:#20383F;
+  --category-border:#426775;
+  --category-ink:#9BD1E3;
+  --category-hover:#9BD1E3;
+}
+html[data-theme="dark"] .model-card[data-category="archetypes"]{
+  --category-bg:#3D3025;
+  --category-border:#76583F;
+  --category-ink:#EDBE96;
+  --category-hover:#EDBE96;
+}
+html[data-theme="dark"] .model-card[data-category="market"]{
+  --category-bg:#342B43;
+  --category-border:#625479;
+  --category-ink:#CBBCE7;
+  --category-hover:#CBBCE7;
+}
+html[data-theme="dark"] .model-card{background:var(--surface)}
+.model-card .model-image{
+  background:var(--category-bg);
+  padding:10px 12px;
+  border-bottom:1px solid var(--category-border);
+}
+.model-card .model-image img{
+  object-fit:contain;
+  object-position:center;
+  border-radius:8px;
+  display:block;
+}
+.model-card .model-placeholder{color:var(--category-ink)}
+.model-card .category{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  padding:5px 8px;
+  border-radius:7px;
+  background:var(--category-bg);
+  color:var(--category-ink);
+  line-height:1.45;
+  letter-spacing:.075em;
+}
+.model-card .category::before{
+  content:"";
+  display:block;
+  flex:0 0 6px;
+  height:6px;
+  border-radius:50%;
+  background:currentColor;
+}
+.model-card .status{
+  flex-shrink:0;
+  background:var(--surface2);
+  color:var(--muted);
+}
+.model-card .open-model{color:var(--category-ink)}
+.model-card:hover{border-color:var(--category-hover)}
+.model-card:focus-visible{
+  outline:3px solid var(--category-ink);
+  outline-offset:3px;
+  border-color:var(--category-hover);
+}
+@media(max-width:620px){
+  .model-card .model-image{padding:9px 10px}
+  .model-card .category{letter-spacing:.055em}
+}
+@media(prefers-reduced-motion:reduce){
+  .model-card{transition:none}
+  .model-card:hover{transform:none}
+}
