@@ -114,3 +114,31 @@ html[data-theme="dark"] .model-card{background:var(--surface)}
 .brand-copy small{border-top:2px solid transparent;border-image:linear-gradient(90deg,#F7B99E,#CBBCE7,#55B4D3) 1;padding-top:4px;margin-top:3px;letter-spacing:.11em}
 .brand:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:4px}
 @media(max-width:620px){.brand-mark{width:43px;height:43px;flex-basis:43px}.brand{gap:9px}.brand-copy{font-size:11px}.brand-copy b{font-size:16px}.brand-copy small{font-size:8px;letter-spacing:.07em}}
+
+/* User-approved wave artwork. Keep all scientific panels opaque and interactive. */
+body{isolation:isolate;min-height:100vh}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-color:var(--bg);
+  background-image:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28)),url("./lab-background.webp");
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:cover;
+}
+html[data-theme="dark"] body::before{
+  background-image:linear-gradient(rgba(17,20,22,.90),rgba(17,20,22,.90)),url("./lab-background.webp");
+}
+/* Avoid cutting off the upper and lower wave bands on narrow screens. */
+@media(max-width:620px){
+  body::before{background-position:center top;background-size:cover}
+}
+@media print{body::before{display:none}}
+
+/* Slightly stronger contrast only for text printed directly over the artwork. */
+html[data-theme="light"] .hero p,html[data-theme="light"] .hero .eyebrow,
+html[data-theme="light"] .section-heading p,html[data-theme="light"] .section-kicker,
+html[data-theme="light"] footer{color:#4b6068}
