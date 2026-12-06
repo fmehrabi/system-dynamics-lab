@@ -21,13 +21,13 @@ with sync_playwright() as p:
     page.set_content(html, wait_until='load')
     page.wait_for_selector('.model-card')
     assert page.title() == 'System Dynamics Lab | Model Library'
-    assert page.locator('.model-card').count() == 7
+    assert page.locator('.model-card').count() == 8
     variants = next(m['variants'] for m in registry['models'] if m['id']=='differential-equations-lab')
-    assert page.locator('.model-card img').count() == 7
+    assert page.locator('.model-card img').count() == 8
     for v in variants:
         card = page.locator('.model-card').filter(has=page.get_by_role('heading',name=v['title'],exact=True))
         assert card.count()==1 and card.get_attribute('href')==v['path']
-    assert '07' in page.locator('#modelCount').inner_text()
+    assert '08' in page.locator('#modelCount').inner_text()
     assert page.locator('.model-card').first.get_attribute('href') == './models/demand-supply-delay/'
     page.locator('#modelSearch').fill('demand')
     assert page.locator('.model-card').count() == 1
@@ -37,6 +37,16 @@ with sync_playwright() as p:
     page.locator('#categoryFilter').select_option('Foundations of System Dynamics')
     assert page.locator('.model-card').count() == 6
     page.locator('#categoryFilter').select_option('all')
+    page.locator('#categoryFilter').select_option('System Archetypes')
+    assert page.locator('.model-card').count() == 1
+    card = page.locator('.model-card').first
+    assert card.get_by_role('heading', name='Fixes That Fail', exact=True).is_visible()
+    assert card.get_attribute('href') == './experiments/archetypes/fixes-that-fail.html'
+    assert card.locator('img').get_attribute('src') == './assets/model-previews/fixes-that-fail.svg'
+    assert page.locator('header nav a[href="./experiments/archetypes/"]').count() == 0
+    page.locator('#categoryFilter').select_option('all')
+    page.locator('#modelSearch').fill('fixes that fail')
+    assert page.locator('.model-card').count() == 1
     page.locator('#modelSearch').fill('does-not-exist')
     assert page.locator('.model-card').count() == 0
     assert not page.locator('#emptyState').is_hidden()

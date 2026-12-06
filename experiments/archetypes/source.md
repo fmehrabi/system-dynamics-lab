@@ -20,3 +20,7 @@ Presets and Euler results:
 Reference is the no-quick-fix preset with a=.03; structural policy changes multiple coefficients, so it is not a controlled one-factor comparison. Parameter changes reset the live run rather than creating mid-run interventions. Up to four frozen runs stay in memory until refresh. Curves stop at their recorded time. Animation denotes direction of causal influence, not actual speed. Reduced-motion setting disables animation.
 
 This is an isolated prototype under experiments/archetypes; remove this folder, its home navigation link and CI entries to uninstall.
+
+
+## Library integration
+The Fixes That Fail model is now registered directly in the main Model Library under System Archetypes. The previous catalogue URL remains accessible for existing bookmarks but is no longer linked from the home navigation. The experiment package, engine and model URL are unchanged. The registry entry includes a packagePath for the existing standalone experiment folder and a direct model path.

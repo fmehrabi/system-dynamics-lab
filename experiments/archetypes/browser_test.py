@@ -12,8 +12,9 @@ try:
             page=browser.new_page(viewport={'width':width,'height':900})
             errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
-            page.goto(f'http://127.0.0.1:{server.server_port}/experiments/archetypes/')
+            page.goto(f'http://127.0.0.1:{server.server_port}/')
             page.get_by_role('link',name='Fixes That Fail',exact=False).click()
+            assert page.url.endswith('/experiments/archetypes/fixes-that-fail.html')
             assert page.locator('#pValue').inner_text()=='60.00'
             assert page.locator('#cld .causal').count()==4
             page.locator('[data-loop=B]').click()
