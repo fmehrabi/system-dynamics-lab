@@ -7,6 +7,7 @@ on:
     paths:
       - 'models/**'
       - 'experiments/scenario-reduction/**'
+      - 'experiments/archetypes/**'
       - 'assets/**'
       - 'index.html'
       - 'tests/**'
@@ -35,3 +36,6 @@ jobs:
 
       - run: node experiments/scenario-reduction/test_engine.js
       - run: python experiments/scenario-reduction/browser_test.py
+
+      - run: node experiments/archetypes/test_engine.js
+      - run: python experiments/archetypes/browser_test.py
