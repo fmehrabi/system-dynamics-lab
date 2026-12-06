@@ -40,6 +40,7 @@ try:
             page.locator('#closeGuide').click()
             page.locator('#themeToggle').click()
             assert page.locator('html').get_attribute('data-theme')=='dark'
+            assert page.evaluate("localStorage.getItem('sdexplorer-theme')")=='dark'
             assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
             assert not errors,errors
             page.close()
