@@ -77,9 +77,19 @@ try:
         variants = next(m['variants'] for m in registry['models'] if m['id']=='differential-equations-lab')
         assert page.locator('.model-card img').count() == 15
         check_palette(page,'light')
+        assert page.locator('#about').count()==0
+        assert page.locator('header a[href="#about"]').count()==0
+        assert page.get_by_text('One lab. Independent model packages.',exact=True).count()==0
+        brand=page.locator('.brand img')
+        assert brand.get_attribute('src')=='./assets/favicon.svg'
+        assert brand.evaluate('(e)=>e.complete && e.naturalWidth>0')
+        assert page.locator('.model-card[data-category="market"] img').get_attribute('src')=='./assets/model-previews/demand-supply-delay.svg'
         for image in page.locator('.model-card img').all():
             image.scroll_into_view_if_needed()
             page.wait_for_function('(img)=>img.complete && img.naturalWidth>0',arg=image.element_handle())
+        market=page.locator('.model-card[data-category="market"] img')
+        assert market.evaluate('(e)=>e.naturalWidth/e.naturalHeight')>1.8
+        assert market.evaluate('(e)=>e.clientWidth/e.clientHeight')>1.4
         page.locator('#themeToggle').click()
         check_palette(page,'dark')
         page.reload(wait_until='load')
@@ -90,6 +100,8 @@ try:
         # Mobile: the same category mapping and readable, uncolored scientific previews.
         page.set_viewport_size({'width':390,'height':844})
         check_palette(page,'light')
+        assert brand.evaluate('(e)=>e.getBoundingClientRect().width>=40')
+        assert market.evaluate('(e)=>e.naturalWidth/e.naturalHeight')>1.8
         page.locator('#themeToggle').click()
         check_palette(page,'dark')
         page.locator('#themeToggle').click()
