@@ -40,10 +40,13 @@ def check_palette(page,theme):
     page.locator('#modelSearch').blur()
     assert page.locator('html').get_attribute('data-theme') == theme
     layer=page.evaluate("""()=>{const s=getComputedStyle(document.body,'::before');return {image:s.backgroundImage,position:s.position,pointer:s.pointerEvents,z:s.zIndex,size:s.backgroundSize}}""")
-    assert 'lab-background.webp' in layer['image']
+    assert 'lab-background2.webp' in layer['image']
     assert layer['position']=='fixed' and layer['pointer']=='none' and layer['z']=='-1'
-    assert layer['size']=='cover'
-    assert ('rgba(17, 20, 22, 0.9)' if theme=='dark' else 'rgba(255, 255, 255, 0.28)') in layer['image']
+    viewport=page.viewport_size
+    assert layer['size']==('contain' if viewport['height']>viewport['width'] else 'cover')
+    assert ('linear-gradient' in layer['image']) == (theme=='dark')
+    if theme=='dark':
+        assert 'rgba(17, 20, 22, 0.9)' in layer['image']
 
     for key,(bg,border,ink,count) in palettes[theme].items():
         cards=page.locator(f'.model-card[data-category="{key}"]')
@@ -89,8 +92,11 @@ try:
         brand=page.locator('.brand img')
         assert brand.get_attribute('src')=='./assets/favicon.svg'
         assert brand.evaluate('(e)=>e.complete && e.naturalWidth>0')
-        assert page.evaluate("""async()=>{const im=new Image();im.src='./assets/lab-background.webp';await im.decode();return im.naturalWidth===1024&&im.naturalHeight===576}""")
-        assert page.request.get(f'http://127.0.0.1:{server.server_port}/assets/lab-background.webp').ok
+        assert page.evaluate("""async()=>{const im=new Image();im.src='./assets/lab-background2.webp';await im.decode();return im.naturalWidth===7680&&im.naturalHeight===4322}""")
+        asset=page.request.get(f'http://127.0.0.1:{server.server_port}/assets/lab-background2.webp')
+        assert asset.ok
+        import hashlib
+        assert hashlib.sha1(b'blob '+str(len(asset.body())).encode()+b'\0'+asset.body()).hexdigest()=='a6805a2f5fd5b3622c0127f120126477f7c8d7d0'
 
         assert page.locator('.model-card[data-category="market"] img').get_attribute('src')=='./assets/model-previews/demand-supply-delay.svg'
         for image in page.locator('.model-card img').all():
@@ -156,7 +162,7 @@ try:
         assert not errors, errors
         for route in ['models/demand-supply-delay/','models/differential-equations-lab/?behavior=growth','experiments/archetypes/fixes-that-fail.html']:
             page.goto(f'http://127.0.0.1:{server.server_port}/'+route)
-            assert page.evaluate("()=>getComputedStyle(document.body,'::before').backgroundImage.includes('/assets/lab-background.webp')")
+            assert page.evaluate("()=>getComputedStyle(document.body,'::before').backgroundImage.includes('/assets/lab-background2.webp')")
             assert page.evaluate("()=>getComputedStyle(document.body,'::before').pointerEvents")=='none'
             # Existing time-inspector panels use --surface instead of --page-bg.
             assert page.locator('.panel').first.evaluate("(e)=>getComputedStyle(e).backgroundColor") in ('rgb(255, 255, 255)','rgb(250, 250, 250)')
