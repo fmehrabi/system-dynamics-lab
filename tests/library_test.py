@@ -36,6 +36,8 @@ palettes = {
 }
 
 def check_palette(page,theme):
+    page.mouse.move(0,0)
+    page.locator('#modelSearch').blur()
     assert page.locator('html').get_attribute('data-theme') == theme
     for key,(bg,border,ink,count) in palettes[theme].items():
         cards=page.locator(f'.model-card[data-category="{key}"]')
@@ -65,7 +67,7 @@ def check_palette(page,theme):
 try:
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True, args=['--no-sandbox', '--disable-dev-shm-usage'])
-        page = browser.new_page(viewport={'width': 1440, 'height': 900})
+        page = browser.new_page(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce')
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(f'http://127.0.0.1:{server.server_port}/', wait_until='load')
@@ -92,7 +94,9 @@ try:
         check_palette(page,'dark')
         page.locator('#themeToggle').click()
         page.set_viewport_size({'width':1440,'height':900})
+        page.keyboard.press('Tab')
         page.locator('.model-card[data-category="archetypes"]').first.focus()
+        assert page.locator('.model-card[data-category="archetypes"]').first.evaluate('(e)=>e.matches(":focus-visible")')
         assert page.locator('.model-card[data-category="archetypes"]').first.evaluate(
             "(e)=>getComputedStyle(e).outlineColor") == rgb('955E2D')
         page.locator('#modelSearch').focus()
