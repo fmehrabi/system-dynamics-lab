@@ -10,7 +10,7 @@
       "version": "1.0.0",
       "path": "./models/demand-supply-delay/",
       "manifest": "./models/demand-supply-delay/manifest.json",
-      "thumbnail": "./assets/model-previews/demand-supply-delay.png",
+      "thumbnail": "./assets/model-previews/demand-supply-delay.svg",
       "tags": [
         "Vensim",
         "Stock and Flow",

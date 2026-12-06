@@ -73,3 +73,8 @@ html[data-theme=dark]{
 .node.selected .flow-pill,.node:hover .flow-pill{stroke:var(--accent);stroke-width:1.7}
 .diagram-footer{padding-top:12px}
 @media(max-width:700px){.diagram-canvas{padding:0 2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}.diagram-canvas svg{min-width:780px;max-height:none}}
+
+/* Shared identity only; model controls, diagrams and workspace layout remain unchanged. */
+.brand-icon{display:block;flex-shrink:0;object-fit:contain;border:0;border-radius:0;background:none}
+.brand-text b{color:inherit;font-weight:800}
+.brand-text small{border-top:1px solid transparent;border-image:linear-gradient(90deg,#F7B99E,#CBBCE7,#55B4D3) 1;padding-top:3px}

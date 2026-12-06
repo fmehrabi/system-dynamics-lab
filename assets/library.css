@@ -106,3 +106,11 @@ html[data-theme="dark"] .model-card{background:var(--surface)}
   .model-card{transition:none}
   .model-card:hover{transform:none}
 }
+
+/* Approved hexagonal feedback-wave identity; vector mark and theme-aware text. */
+.brand-mark{width:50px;height:50px;flex:0 0 50px;display:block;background:none;border-radius:0;box-shadow:none;object-fit:contain}
+.brand-copy{font-size:12px;letter-spacing:.065em;line-height:1.13}
+.brand-copy b{font-size:18px;letter-spacing:.09em;font-weight:800}
+.brand-copy small{border-top:2px solid transparent;border-image:linear-gradient(90deg,#F7B99E,#CBBCE7,#55B4D3) 1;padding-top:4px;margin-top:3px;letter-spacing:.11em}
+.brand:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:4px}
+@media(max-width:620px){.brand-mark{width:43px;height:43px;flex-basis:43px}.brand{gap:9px}.brand-copy{font-size:11px}.brand-copy b{font-size:16px}.brand-copy small{font-size:8px;letter-spacing:.07em}}
