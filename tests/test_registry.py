@@ -10,13 +10,21 @@ for item in registry['models']:
     mid = item['id']
     assert mid not in seen, f'duplicate model id: {mid}'
     seen.add(mid)
-    assert item['path'].startswith('./models/')
-    model_dir = root / item['path'].removeprefix('./')
-    assert (model_dir / 'index.html').is_file(), f'missing model page: {mid}'
+    package_path = item.get('packagePath', item['path'])
+    assert package_path.startswith(('./models/', './experiments/'))
+    model_dir = (root / package_path.removeprefix('./')).resolve()
+    assert model_dir.is_relative_to(root.resolve())
+    page_path = (root / item['path'].removeprefix('./')).resolve()
+    assert page_path.is_relative_to(model_dir)
+    if page_path.is_dir():
+        page_path = page_path / 'index.html'
+    assert page_path.is_file(), f'missing model page: {mid}'
     manifest_path = root / item['manifest'].removeprefix('./')
     assert manifest_path.is_file(), f'missing manifest: {mid}'
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
     assert manifest['id'] == mid
+    if 'packagePath' in item:
+        assert manifest['page'] == item['path']
     source = model_dir / manifest['sourceFile']
     assert source.is_file(), f'missing source MDL: {mid}'
     assert (model_dir / 'engine.js').is_file()

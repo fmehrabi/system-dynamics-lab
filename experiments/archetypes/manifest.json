@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "fixes-that-fail",
+  "title": "Fixes That Fail",
+  "description": "Explore how a quick fix can relieve a problem in the short term while delayed unintended consequences make it worse. Test alternative management policies and compare their outcomes.",
+  "category": "System Archetypes",
+  "status": "draft",
+  "version": "0.1.0",
+  "page": "./experiments/archetypes/fixes-that-fail.html",
+  "sourceFile": "source.md",
+  "simulation": {
+    "initialTime": 0,
+    "finalTime": 40,
+    "timeStep": 0.05,
+    "integration": "Euler"
+  },
+  "tags": [
+    "Balancing Feedback",
+    "Reinforcing Feedback",
+    "Time Delay",
+    "Policy Experiment"
+  ],
+  "validation": {
+    "status": "educational-prototype",
+    "vensimComparison": false,
+    "notes": "Original illustrative equations; not calibrated to historical data."
+  }
+}
