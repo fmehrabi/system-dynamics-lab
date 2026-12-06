@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "success-to-the-successful",
+  "title": "Success to the Successful",
+  "description": "Performance-based resource allocation can amplify a small initial advantage. Experiment with allocation fairness.",
+  "category": "System Archetypes",
+  "status": "draft",
+  "version": "0.1.0",
+  "page": "./experiments/archetypes/success-to-the-successful.html",
+  "sourceFile": "collection-source.md",
+  "engineFile": "collection-engine.js",
+  "appFile": "collection-app.js",
+  "simulation": {
+    "initialTime": 0,
+    "finalTime": 40,
+    "timeStep": 0.05,
+    "integration": "Euler"
+  },
+  "validation": {
+    "status": "educational-prototype",
+    "vensimComparison": false
+  }
+}

@@ -27,8 +27,8 @@ for item in registry['models']:
         assert manifest['page'] == item['path']
     source = model_dir / manifest['sourceFile']
     assert source.is_file(), f'missing source MDL: {mid}'
-    assert (model_dir / 'engine.js').is_file()
-    assert (model_dir / 'app.js').is_file()
+    assert (model_dir / manifest.get('engineFile', 'engine.js')).is_file()
+    assert (model_dir / manifest.get('appFile', 'app.js')).is_file()
     assert (model_dir / 'preview.png').is_file() or (root / item['thumbnail'].removeprefix('./')).is_file()
 print(f'PASS: {len(registry["models"])} registered model package(s), paths and manifests valid.')
 
@@ -48,3 +48,7 @@ lab = next(m for m in registry['models'] if m['id']=='differential-equations-lab
 assert {v['mode'] for v in lab['variants']} == {'growth','goal','logistic','oscillation','growthOsc','collapse'}
 assert len(lab['variants']) == 6
 print('PASS: six distinct behavior entries and preview paths.')
+
+assert {m['id'] for m in registry['models'] if m.get('category') == 'System Archetypes'} == {"fixes-that-fail","limits-to-success","shifting-the-burden","drifting-goals","escalation","success-to-the-successful","tragedy-of-the-commons","growth-and-underinvestment"}
+assert not (root / 'experiments' / 'scenario-reduction').exists()
+print('PASS: eight registered archetypes; retired scenario-reduction package removed.')

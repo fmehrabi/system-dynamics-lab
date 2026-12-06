@@ -6,7 +6,6 @@ on:
   pull_request:
     paths:
       - 'models/**'
-      - 'experiments/scenario-reduction/**'
       - 'experiments/archetypes/**'
       - 'assets/**'
       - 'index.html'
@@ -34,8 +33,9 @@ jobs:
       - run: python tests/library_test.py
       - run: python models/differential-equations-lab/tests/browser_test.py
 
-      - run: node experiments/scenario-reduction/test_engine.js
-      - run: python experiments/scenario-reduction/browser_test.py
 
       - run: node experiments/archetypes/test_engine.js
       - run: python experiments/archetypes/browser_test.py
+
+      - run: node experiments/archetypes/collection_test.js
+      - run: python experiments/archetypes/collection_browser_test.py

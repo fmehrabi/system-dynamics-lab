@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "drifting-goals",
+  "title": "Drifting Goals",
+  "description": "Closing a performance gap by lowering the goal is easier than improving performance. Compare goal erosion with genuine improvement.",
+  "category": "System Archetypes",
+  "status": "draft",
+  "version": "0.1.0",
+  "page": "./experiments/archetypes/drifting-goals.html",
+  "sourceFile": "collection-source.md",
+  "engineFile": "collection-engine.js",
+  "appFile": "collection-app.js",
+  "simulation": {
+    "initialTime": 0,
+    "finalTime": 40,
+    "timeStep": 0.05,
+    "integration": "Euler"
+  },
+  "validation": {
+    "status": "educational-prototype",
+    "vensimComparison": false
+  }
+}
