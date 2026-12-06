@@ -78,3 +78,28 @@ html[data-theme=dark]{
 .brand-icon{display:block;flex-shrink:0;object-fit:contain;border:0;border-radius:0;background:none}
 .brand-text b{color:inherit;font-weight:800}
 .brand-text small{border-top:1px solid transparent;border-image:linear-gradient(90deg,#F7B99E,#CBBCE7,#55B4D3) 1;padding-top:3px}
+
+/* User-approved wave artwork. Keep all scientific panels opaque and interactive. */
+body{isolation:isolate;min-height:100vh}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-color:var(--page-bg);
+  background-image:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28)),url("../assets/lab-background.webp");
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:cover;
+}
+html[data-theme="dark"] body::before{
+  background-image:linear-gradient(rgba(17,20,22,.90),rgba(17,20,22,.90)),url("../assets/lab-background.webp");
+}
+/* Avoid cutting off the upper and lower wave bands on narrow screens. */
+@media(max-width:620px){
+  body::before{background-position:center top;background-size:cover}
+}
+@media print{body::before{display:none}}
+
+html[data-theme="light"] .headline p,html[data-theme="light"] .headline-meta span:not(.status){color:#4b6068}
