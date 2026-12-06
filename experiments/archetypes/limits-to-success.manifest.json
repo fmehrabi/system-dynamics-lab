@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "limits-to-success",
+  "title": "Limits to Success",
+  "description": "Growth meets a capacity constraint. Compare pushing for growth with removing the bottleneck.",
+  "category": "System Archetypes",
+  "status": "draft",
+  "version": "0.1.0",
+  "page": "./experiments/archetypes/limits-to-success.html",
+  "sourceFile": "collection-source.md",
+  "engineFile": "collection-engine.js",
+  "appFile": "collection-app.js",
+  "simulation": {
+    "initialTime": 0,
+    "finalTime": 40,
+    "timeStep": 0.05,
+    "integration": "Euler"
+  },
+  "validation": {
+    "status": "educational-prototype",
+    "vensimComparison": false
+  }
+}

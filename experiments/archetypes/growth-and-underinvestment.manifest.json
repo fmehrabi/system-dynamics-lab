@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "growth-and-underinvestment",
+  "title": "Growth and Underinvestment",
+  "description": "Growth strains capacity while delayed or insufficient investment weakens service. Compare proactive capacity policies.",
+  "category": "System Archetypes",
+  "status": "draft",
+  "version": "0.1.0",
+  "page": "./experiments/archetypes/growth-and-underinvestment.html",
+  "sourceFile": "collection-source.md",
+  "engineFile": "collection-engine.js",
+  "appFile": "collection-app.js",
+  "simulation": {
+    "initialTime": 0,
+    "finalTime": 40,
+    "timeStep": 0.05,
+    "integration": "Euler"
+  },
+  "validation": {
+    "status": "educational-prototype",
+    "vensimComparison": false
+  }
+}

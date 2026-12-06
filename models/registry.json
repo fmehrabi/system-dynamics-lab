@@ -149,6 +149,139 @@
         "Policy Experiment"
       ],
       "order": 8
+    },
+    {
+      "id": "limits-to-success",
+      "title": "Limits to Success",
+      "description": "Growth meets a capacity constraint. Compare pushing for growth with removing the bottleneck.",
+      "category": "System Archetypes",
+      "status": "draft",
+      "version": "0.1.0",
+      "path": "./experiments/archetypes/limits-to-success.html",
+      "packagePath": "./experiments/archetypes/",
+      "manifest": "./experiments/archetypes/limits-to-success.manifest.json",
+      "thumbnail": "./assets/model-previews/limits-to-success.svg",
+      "tags": [
+        "System Archetypes",
+        "Feedback",
+        "Policy Experiment",
+        "Live Simulation"
+      ],
+      "order": 9
+    },
+    {
+      "id": "shifting-the-burden",
+      "title": "Shifting the Burden",
+      "description": "Symptomatic relief can undermine the capability needed for a lasting solution. Compare quick fixes with capability building.",
+      "category": "System Archetypes",
+      "status": "draft",
+      "version": "0.1.0",
+      "path": "./experiments/archetypes/shifting-the-burden.html",
+      "packagePath": "./experiments/archetypes/",
+      "manifest": "./experiments/archetypes/shifting-the-burden.manifest.json",
+      "thumbnail": "./assets/model-previews/shifting-the-burden.svg",
+      "tags": [
+        "System Archetypes",
+        "Feedback",
+        "Policy Experiment",
+        "Live Simulation"
+      ],
+      "order": 10
+    },
+    {
+      "id": "drifting-goals",
+      "title": "Drifting Goals",
+      "description": "Closing a performance gap by lowering the goal is easier than improving performance. Compare goal erosion with genuine improvement.",
+      "category": "System Archetypes",
+      "status": "draft",
+      "version": "0.1.0",
+      "path": "./experiments/archetypes/drifting-goals.html",
+      "packagePath": "./experiments/archetypes/",
+      "manifest": "./experiments/archetypes/drifting-goals.manifest.json",
+      "thumbnail": "./assets/model-previews/drifting-goals.svg",
+      "tags": [
+        "System Archetypes",
+        "Feedback",
+        "Policy Experiment",
+        "Live Simulation"
+      ],
+      "order": 11
+    },
+    {
+      "id": "escalation",
+      "title": "Escalation",
+      "description": "Each competitor responds to the perceived threat of the other. Explore escalation and unilateral or coordinated restraint.",
+      "category": "System Archetypes",
+      "status": "draft",
+      "version": "0.1.0",
+      "path": "./experiments/archetypes/escalation.html",
+      "packagePath": "./experiments/archetypes/",
+      "manifest": "./experiments/archetypes/escalation.manifest.json",
+      "thumbnail": "./assets/model-previews/escalation.svg",
+      "tags": [
+        "System Archetypes",
+        "Feedback",
+        "Policy Experiment",
+        "Live Simulation"
+      ],
+      "order": 12
+    },
+    {
+      "id": "success-to-the-successful",
+      "title": "Success to the Successful",
+      "description": "Performance-based resource allocation can amplify a small initial advantage. Experiment with allocation fairness.",
+      "category": "System Archetypes",
+      "status": "draft",
+      "version": "0.1.0",
+      "path": "./experiments/archetypes/success-to-the-successful.html",
+      "packagePath": "./experiments/archetypes/",
+      "manifest": "./experiments/archetypes/success-to-the-successful.manifest.json",
+      "thumbnail": "./assets/model-previews/success-to-the-successful.svg",
+      "tags": [
+        "System Archetypes",
+        "Feedback",
+        "Policy Experiment",
+        "Live Simulation"
+      ],
+      "order": 13
+    },
+    {
+      "id": "tragedy-of-the-commons",
+      "title": "Tragedy of the Commons",
+      "description": "Private incentives can drive collective overuse of a renewable resource. Explore shared regulation and individual restraint.",
+      "category": "System Archetypes",
+      "status": "draft",
+      "version": "0.1.0",
+      "path": "./experiments/archetypes/tragedy-of-the-commons.html",
+      "packagePath": "./experiments/archetypes/",
+      "manifest": "./experiments/archetypes/tragedy-of-the-commons.manifest.json",
+      "thumbnail": "./assets/model-previews/tragedy-of-the-commons.svg",
+      "tags": [
+        "System Archetypes",
+        "Feedback",
+        "Policy Experiment",
+        "Live Simulation"
+      ],
+      "order": 14
+    },
+    {
+      "id": "growth-and-underinvestment",
+      "title": "Growth and Underinvestment",
+      "description": "Growth strains capacity while delayed or insufficient investment weakens service. Compare proactive capacity policies.",
+      "category": "System Archetypes",
+      "status": "draft",
+      "version": "0.1.0",
+      "path": "./experiments/archetypes/growth-and-underinvestment.html",
+      "packagePath": "./experiments/archetypes/",
+      "manifest": "./experiments/archetypes/growth-and-underinvestment.manifest.json",
+      "thumbnail": "./assets/model-previews/growth-and-underinvestment.svg",
+      "tags": [
+        "System Archetypes",
+        "Feedback",
+        "Policy Experiment",
+        "Time Delay"
+      ],
+      "order": 15
     }
   ]
 }

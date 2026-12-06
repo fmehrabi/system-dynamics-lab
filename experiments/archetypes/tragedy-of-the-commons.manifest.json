@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "tragedy-of-the-commons",
+  "title": "Tragedy of the Commons",
+  "description": "Private incentives can drive collective overuse of a renewable resource. Explore shared regulation and individual restraint.",
+  "category": "System Archetypes",
+  "status": "draft",
+  "version": "0.1.0",
+  "page": "./experiments/archetypes/tragedy-of-the-commons.html",
+  "sourceFile": "collection-source.md",
+  "engineFile": "collection-engine.js",
+  "appFile": "collection-app.js",
+  "simulation": {
+    "initialTime": 0,
+    "finalTime": 40,
+    "timeStep": 0.05,
+    "integration": "Euler"
+  },
+  "validation": {
+    "status": "educational-prototype",
+    "vensimComparison": false
+  }
+}

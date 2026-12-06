@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "escalation",
+  "title": "Escalation",
+  "description": "Each competitor responds to the perceived threat of the other. Explore escalation and unilateral or coordinated restraint.",
+  "category": "System Archetypes",
+  "status": "draft",
+  "version": "0.1.0",
+  "page": "./experiments/archetypes/escalation.html",
+  "sourceFile": "collection-source.md",
+  "engineFile": "collection-engine.js",
+  "appFile": "collection-app.js",
+  "simulation": {
+    "initialTime": 0,
+    "finalTime": 40,
+    "timeStep": 0.05,
+    "integration": "Euler"
+  },
+  "validation": {
+    "status": "educational-prototype",
+    "vensimComparison": false
+  }
+}
