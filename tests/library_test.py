@@ -42,8 +42,11 @@ def check_palette(page,theme):
     layer=page.evaluate("""()=>{const s=getComputedStyle(document.body,'::before');return {image:s.backgroundImage,position:s.position,pointer:s.pointerEvents,z:s.zIndex,size:s.backgroundSize}}""")
     assert 'lab-background.webp' in layer['image']
     assert layer['position']=='fixed' and layer['pointer']=='none' and layer['z']=='-1'
-    assert layer['size']=='cover'
-    assert ('rgba(17, 20, 22, 0.9)' if theme=='dark' else 'rgba(255, 255, 255, 0.28)') in layer['image']
+    viewport=page.viewport_size
+    assert layer['size']==('contain' if viewport['height']>viewport['width'] else 'cover')
+    assert ('linear-gradient' in layer['image']) == (theme=='dark')
+    if theme=='dark':
+        assert 'rgba(17, 20, 22, 0.9)' in layer['image']
 
     for key,(bg,border,ink,count) in palettes[theme].items():
         cards=page.locator(f'.model-card[data-category="{key}"]')
@@ -89,7 +92,7 @@ try:
         brand=page.locator('.brand img')
         assert brand.get_attribute('src')=='./assets/favicon.svg'
         assert brand.evaluate('(e)=>e.complete && e.naturalWidth>0')
-        assert page.evaluate("""async()=>{const im=new Image();im.src='./assets/lab-background.webp';await im.decode();return im.naturalWidth===1024&&im.naturalHeight===576}""")
+        assert page.evaluate("""async()=>{const im=new Image();im.src='./assets/lab-background.webp';await im.decode();return im.naturalWidth===7680&&im.naturalHeight===4322}""")
         assert page.request.get(f'http://127.0.0.1:{server.server_port}/assets/lab-background.webp').ok
 
         assert page.locator('.model-card[data-category="market"] img').get_attribute('src')=='./assets/model-previews/demand-supply-delay.svg'

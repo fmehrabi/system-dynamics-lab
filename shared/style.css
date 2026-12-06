@@ -88,17 +88,17 @@ body::before{
   z-index:-1;
   pointer-events:none;
   background-color:var(--page-bg);
-  background-image:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28)),url("../assets/lab-background.webp");
+  background-image:url("../assets/lab-background.webp?v=8k");
   background-position:center;
   background-repeat:no-repeat;
   background-size:cover;
 }
 html[data-theme="dark"] body::before{
-  background-image:linear-gradient(rgba(17,20,22,.90),rgba(17,20,22,.90)),url("../assets/lab-background.webp");
+  background-image:linear-gradient(rgba(17,20,22,.90),rgba(17,20,22,.90)),url("../assets/lab-background.webp?v=8k");
 }
-/* Avoid cutting off the upper and lower wave bands on narrow screens. */
-@media(max-width:620px){
-  body::before{background-position:center top;background-size:cover}
+/* Preserve the entire horizontal wave design on portrait screens. */
+@media(orientation:portrait){
+  body::before{background-position:center;background-size:contain}
 }
 @media print{body::before{display:none}}
 
