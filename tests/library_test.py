@@ -158,7 +158,9 @@ try:
             page.goto(f'http://127.0.0.1:{server.server_port}/'+route)
             assert page.evaluate("()=>getComputedStyle(document.body,'::before').backgroundImage.includes('/assets/lab-background.webp')")
             assert page.evaluate("()=>getComputedStyle(document.body,'::before').pointerEvents")=='none'
-            assert page.locator('.panel').first.evaluate("(e)=>getComputedStyle(e).backgroundColor")=='rgb(255, 255, 255)'
+            # Existing time-inspector panels use --surface instead of --page-bg.
+            assert page.locator('.panel').first.evaluate("(e)=>getComputedStyle(e).backgroundColor") in ('rgb(255, 255, 255)','rgb(250, 250, 250)')
+            assert page.locator('html').get_attribute('data-theme')=='light'
         assert not errors, errors
         browser.close()
     
