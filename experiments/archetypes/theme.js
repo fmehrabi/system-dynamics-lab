@@ -1,0 +1,1 @@
+(()=>{const key='sd-lab-theme';try{document.documentElement.dataset.theme=localStorage.getItem(key)==='dark'?'dark':'light';}catch(e){}document.getElementById('themeToggle').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem(key,t);}catch(e){}};})();
